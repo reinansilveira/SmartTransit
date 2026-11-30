@@ -37,7 +37,7 @@ services:
         condition: service_healthy
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      ConnectionStrings__Postgres: Host=postgres;Database=smarttransit;Username=smarttransit;Password=smarttransit
+      ConnectionStrings__Postgres: Host=postgres;Database=smarttransit;Username=smarttransit;Password=smarttransit;Maximum Pool Size=50
       ConnectionStrings__Redis: redis:6379
       Seed__GtfsDirectory: /app/samples/gtfs/aracaju
     ports:
@@ -55,7 +55,7 @@ services:
         condition: service_healthy
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      ConnectionStrings__Postgres: Host=postgres;Database=smarttransit_bh;Username=smarttransit;Password=smarttransit
+      ConnectionStrings__Postgres: Host=postgres;Database=smarttransit_bh;Username=smarttransit;Password=smarttransit;Maximum Pool Size=50
       ConnectionStrings__Redis: redis:6379,defaultDatabase=1
       SignalR__ChannelPrefix: st-bh
       Seed__GtfsDirectory: ""
