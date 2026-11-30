@@ -117,7 +117,12 @@ app.UseRateLimiter();
 app.UseRequestTimeouts();
 
 app.MapOpenApi();
-app.MapScalarApiReference("/docs", o => o.WithTitle("SmartTransit API").AddPreferredSecuritySchemes("Bearer"));
+app.MapScalarApiReference("/docs", o => o
+    .WithTitle("SmartTransit API")
+    .AddPreferredSecuritySchemes("Bearer")
+    .HideDeveloperTools()
+    .DisableAgent()
+    .DisableTelemetry());
 
 app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
 app.MapHealthChecks("/health/ready", new HealthCheckOptions
