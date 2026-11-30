@@ -1,6 +1,6 @@
 # SmartTransit
 
-[![CI](https://github.com/reinansilveira/SmartTransit/actions/workflows/ci.yml/badge.svg)](https://github.com/reinansilveira/SmartTransit/actions/workflows/ci.yml)
+[![CI](https://github.com/reinansilveira/SmartTransit/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/reinansilveira/SmartTransit/actions/workflows/ci.yml)
 ![.NET 10](https://img.shields.io/badge/.NET-10_LTS-512BD4)
 ![PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS-336791)
 ![Redis](https://img.shields.io/badge/Redis-7-DC382D)
