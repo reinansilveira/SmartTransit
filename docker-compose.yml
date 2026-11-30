@@ -1,25 +1,47 @@
-﻿version: "3.8"
-
 services:
-  mysql_db:
-    image: mysql:8.0
-    container_name: mysql_db
-    restart: always
+  postgres:
+    image: postgis/postgis:17-3.5-alpine
     environment:
-      MYSQL_ROOT_PASSWORD: root_password
-      MYSQL_DATABASE: my_database
-      MYSQL_USER: admin
-      MYSQL_PASSWORD: admin123
+      POSTGRES_DB: smarttransit
+      POSTGRES_USER: smarttransit
+      POSTGRES_PASSWORD: smarttransit
     ports:
-      - "3306:3306"
+      - "${POSTGRES_PORT:-5433}:5432"
     volumes:
-      - mysql_data:/var/lib/mysql
-    networks:
-      - SmartTransit_network
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smarttransit -d smarttransit"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
 
-networks:
-  SmartTransit_network:
-    driver: bridge
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "${REDIS_PORT:-6380}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: src/SmartTransit.Api/Dockerfile
+    profiles: ["app"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Postgres: Host=postgres;Database=smarttransit;Username=smarttransit;Password=smarttransit
+      ConnectionStrings__Redis: redis:6379
+      Seed__GtfsDirectory: /app/samples/gtfs/aracaju-exemplo
+    ports:
+      - "8080:8080"
 
 volumes:
-  mysql_data:
+  postgres_data:

@@ -1,0 +1,4 @@
+route_id,agency_id,route_short_name,route_long_name,route_type,route_color,route_text_color
+R001,ST,001,Centro / Atalaia,3,1E88E5,FFFFFF
+R002,ST,002,Rodoviária / Centro,3,E53935,FFFFFF
+R003,ST,003,"Rodoviária / Riomar, via Jardins",3,43A047,FFFFFF
