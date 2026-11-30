@@ -16,6 +16,5 @@ csharp_style_namespace_declarations = file_scoped:warning
 csharp_prefer_primary_constructors = true:suggestion
 dotnet_sort_system_directives_first = true
 
-# Código gerado pelo EF Core.
 [**/Migrations/*.cs]
 generated_code = true

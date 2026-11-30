@@ -2,7 +2,6 @@ using System.IO.Compression;
 
 namespace SmartTransit.Application.Gtfs;
 
-/// <summary>Origem dos arquivos de um feed GTFS: um .zip (como as agências publicam) ou uma pasta.</summary>
 public abstract class GtfsFeedSource : IDisposable
 {
     public abstract TextReader? Open(string fileName);
@@ -17,7 +16,6 @@ public abstract class GtfsFeedSource : IDisposable
     {
         public override TextReader? Open(string fileName)
         {
-            // Alguns feeds vêm com os arquivos dentro de uma subpasta.
             var entry = archive.Entries.FirstOrDefault(e =>
                 string.Equals(Path.GetFileName(e.FullName), fileName, StringComparison.OrdinalIgnoreCase));
             return entry is null ? null : new StreamReader(entry.Open());

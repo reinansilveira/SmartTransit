@@ -16,13 +16,11 @@ public sealed class SeedOptions
     public string? AdminEmail { get; set; }
     public string? AdminPassword { get; set; }
 
-    /// <summary>Pasta de um feed GTFS importado na primeira execução, quando o banco está vazio.</summary>
     public string? GtfsDirectory { get; set; }
 
     public int VehiclesPerLine { get; set; }
 }
 
-/// <summary>Aplica migrations e cria dados de demonstração. Ligado por configuração (desligado em produção).</summary>
 internal static class DatabaseInitializer
 {
     public static async Task InitializeAsync(WebApplication app)

@@ -5,7 +5,6 @@ using SmartTransit.Domain.Tracking;
 
 namespace SmartTransit.Infrastructure.Tracking;
 
-/// <summary>Alternativa sem Redis para rodar localmente com uma única instância.</summary>
 internal sealed class InMemoryLivePositionStore : ILivePositionStore
 {
     private readonly ConcurrentDictionary<long, VehiclePosition> _positions = new();

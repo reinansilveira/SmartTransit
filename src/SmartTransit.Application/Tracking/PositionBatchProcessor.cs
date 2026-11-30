@@ -5,10 +5,6 @@ using SmartTransit.Domain.Tracking;
 
 namespace SmartTransit.Application.Tracking;
 
-/// <summary>
-/// Processa um lote vindo da fila: atualiza a última posição (cache), avisa os mapas conectados
-/// e grava o histórico. Uma etapa falhar não impede as outras.
-/// </summary>
 public sealed class PositionBatchProcessor(
     ILivePositionStore liveStore,
     IPositionBroadcaster broadcaster,
@@ -23,7 +19,6 @@ public sealed class PositionBatchProcessor(
 
         var started = Stopwatch.GetTimestamp();
 
-        // O mapa só precisa da leitura mais recente de cada veículo; o histórico recebe todas.
         var latest = batch
             .GroupBy(p => p.VehicleId)
             .Select(g => g.MaxBy(p => p.RecordedAt)!)

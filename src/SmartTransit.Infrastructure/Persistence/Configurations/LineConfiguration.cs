@@ -30,7 +30,6 @@ internal sealed class LineStopConfiguration : IEntityTypeConfiguration<LineStop>
         builder.ToTable("line_stops");
         builder.HasKey(ls => new { ls.LineId, ls.StopId });
 
-        // Restrict: o banco também impede apagar uma parada que está em algum itinerário.
         builder.HasOne<Stop>().WithMany().HasForeignKey(ls => ls.StopId).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(ls => ls.StopId);
     }

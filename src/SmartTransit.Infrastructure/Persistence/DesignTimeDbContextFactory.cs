@@ -3,7 +3,6 @@ using Microsoft.EntityFrameworkCore.Design;
 
 namespace SmartTransit.Infrastructure.Persistence;
 
-/// <summary>Usado só pelo "dotnet ef" para gerar migrations sem subir a API.</summary>
 internal sealed class DesignTimeDbContextFactory : IDesignTimeDbContextFactory<SmartTransitDbContext>
 {
     public SmartTransitDbContext CreateDbContext(string[] args) =>

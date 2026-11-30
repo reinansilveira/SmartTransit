@@ -1,6 +1,5 @@
 namespace SmartTransit.Domain.Lines;
 
-/// <summary>Parada dentro do itinerário de uma linha. A ordem vem de <see cref="Sequence"/>.</summary>
 public class LineStop
 {
     public long LineId { get; private set; }

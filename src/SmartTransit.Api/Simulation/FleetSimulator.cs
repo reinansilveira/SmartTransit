@@ -12,10 +12,6 @@ public sealed class SimulatorOptions
     public TimeSpan Interval { get; set; } = TimeSpan.FromSeconds(2);
 }
 
-/// <summary>
-/// Move os ônibus cadastrados pelo itinerário das suas linhas e publica as posições na mesma fila
-/// usada pela API. Serve para ver o mapa e a previsão de chegada funcionando sem GPS de verdade.
-/// </summary>
 internal sealed class FleetSimulator(
     IServiceScopeFactory scopeFactory,
     IPositionQueue queue,
@@ -107,7 +103,7 @@ internal sealed class FleetSimulator(
                 _cumulative[i] = _cumulative[i - 1] + route[i - 1].DistanceTo(route[i]);
 
             _baseSpeedKmh = 18 + random.NextDouble() * 14;
-            _traveled = random.NextDouble() * _cumulative[^1]; // espalha os ônibus pelo trajeto
+            _traveled = random.NextDouble() * _cumulative[^1];
         }
 
         public long VehicleId { get; }
@@ -118,7 +114,7 @@ internal sealed class FleetSimulator(
             var speed = Math.Max(0, _baseSpeedKmh + (random.NextDouble() - 0.5) * 8);
             _traveled += speed / 3.6 * elapsed.TotalSeconds;
             if (_traveled >= _cumulative[^1])
-                _traveled = 0; // fim da linha: volta ao ponto inicial
+                _traveled = 0;
 
             var segment = Math.Max(0, Array.FindLastIndex(_cumulative, d => d <= _traveled));
             segment = Math.Min(segment, _route.Count - 2);

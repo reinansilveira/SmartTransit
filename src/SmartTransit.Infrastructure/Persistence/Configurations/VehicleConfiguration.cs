@@ -15,7 +15,6 @@ internal sealed class VehicleConfiguration : IEntityTypeConfiguration<Vehicle>
         builder.Property(v => v.Model).HasMaxLength(100).IsRequired();
         builder.HasIndex(v => v.Prefix).IsUnique();
 
-        // Apagar a linha manda o veículo para a garagem em vez de apagá-lo.
         builder.HasOne<Line>().WithMany().HasForeignKey(v => v.LineId).OnDelete(DeleteBehavior.SetNull);
     }
 }

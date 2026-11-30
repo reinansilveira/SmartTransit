@@ -12,7 +12,6 @@ internal sealed class PositionHistory(SmartTransitDbContext db) : IPositionHisto
 {
     private const double MovingSpeedKmh = 3;
 
-    /// <summary>COPY binário: ordens de grandeza mais rápido que INSERT para milhares de linhas.</summary>
     public async Task AppendAsync(IReadOnlyCollection<VehiclePosition> positions, CancellationToken ct = default)
     {
         if (positions.Count == 0)

@@ -6,14 +6,9 @@ namespace SmartTransit.Api.Realtime;
 
 public interface ITrackingClient
 {
-    /// <summary>Lote de posições novas. O servidor agrupa para não mandar uma mensagem por ônibus.</summary>
     Task Positions(IReadOnlyList<LivePositionResponse> positions);
 }
 
-/// <summary>
-/// Hub público de rastreamento. O cliente escolhe o que acompanhar:
-/// uma linha específica (app do passageiro) ou a frota toda (painel de operação).
-/// </summary>
 public sealed class TrackingHub : Hub<ITrackingClient>
 {
     public const string Path = "/hubs/tracking";

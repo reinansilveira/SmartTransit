@@ -33,7 +33,6 @@ internal static class TestData
         return (await response.Content.ReadFromJsonAsync<VehicleResponse>())!;
     }
 
-    /// <summary>A gravação é assíncrona (fila + lote); espera a condição ficar verdadeira.</summary>
     public static async Task<T> EventuallyAsync<T>(Func<Task<T?>> probe, TimeSpan? timeout = null) where T : class
     {
         var deadline = DateTime.UtcNow + (timeout ?? TimeSpan.FromSeconds(10));

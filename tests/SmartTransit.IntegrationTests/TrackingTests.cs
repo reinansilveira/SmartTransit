@@ -97,7 +97,6 @@ public class TrackingTests(ApiFactory api)
     public async Task Previsao_de_chegada_na_parada()
     {
         var admin = await api.CreateAdminClientAsync();
-        // Três paradas a ~1,1 km uma da outra, rumo ao sul.
         var a = await admin.CreateStopAsync(-11.10, -37.20);
         var b = await admin.CreateStopAsync(-11.11, -37.20);
         var c = await admin.CreateStopAsync(-11.12, -37.20);
@@ -114,8 +113,8 @@ public class TrackingTests(ApiFactory api)
 
         var arrival = Assert.Single(arrivals.Arrivals);
         Assert.Equal((vehicle.Id, vehicle.Prefix, 1), (arrival.VehicleId, arrival.VehiclePrefix, arrival.StopsAway));
-        Assert.InRange(arrival.DistanceMeters, 1_600, 1_740); // meio trecho + trecho inteiro
-        Assert.InRange(arrival.EtaSeconds, 180, 220);          // ~1,67 km a 30 km/h
+        Assert.InRange(arrival.DistanceMeters, 1_600, 1_740);
+        Assert.InRange(arrival.EtaSeconds, 180, 220);
     }
 
     [Fact]

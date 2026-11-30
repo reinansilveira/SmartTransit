@@ -16,7 +16,6 @@ public sealed class AuthService(
 {
     private const string InvalidCredentials = "E-mail ou senha inválidos.";
 
-    // Hash gerado uma vez para gastar o mesmo tempo quando o e-mail não existe (evita enumeração por tempo de resposta).
     private readonly Lazy<string> _dummyHash = new(() => passwordHasher.Hash(Guid.NewGuid().ToString()));
 
     public Task<UserResponse> RegisterAsync(RegisterRequest request, CancellationToken ct = default) =>
@@ -54,7 +53,6 @@ public sealed class AuthService(
 
         if (stored.WasRotated)
         {
-            // Token já trocado sendo reutilizado: alguém copiou. Derruba todas as sessões do usuário.
             logger.LogWarning("Reuso de refresh token detectado para o usuário {UserId}", stored.UserId);
             await refreshTokens.RevokeAllForUserAsync(stored.UserId, now, ct);
             await unitOfWork.SaveChangesAsync(ct);

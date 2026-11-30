@@ -32,7 +32,7 @@ public class GtfsTests
 
         var feed = GtfsFeedParser.Parse(source);
 
-        Assert.Equal(11, feed.Stops.Count); // a "estação" (location_type=1) ficou de fora
+        Assert.Equal(11, feed.Stops.Count);
         var r001 = feed.Routes.Single(r => r.Id == "R001");
         Assert.Equal("001", r001.Code);
         Assert.Equal(["S01", "S02", "S03", "S06", "S05", "S07", "S08"], r001.StopIds);

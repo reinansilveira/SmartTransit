@@ -14,7 +14,6 @@ public sealed class JwtOptions
     [Required]
     public string Audience { get; set; } = "smarttransit-clients";
 
-    /// <summary>Chave HMAC-SHA256. Precisa de pelo menos 32 bytes (256 bits).</summary>
     [Required, MinLength(32)]
     public string SigningKey { get; set; } = string.Empty;
 

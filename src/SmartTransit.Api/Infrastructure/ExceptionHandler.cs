@@ -5,7 +5,6 @@ using SmartTransit.Domain.Common;
 
 namespace SmartTransit.Api.Infrastructure;
 
-/// <summary>Traduz exceções da aplicação em respostas Problem Details (RFC 9457).</summary>
 internal sealed class ExceptionHandler(IProblemDetailsService problemDetails, ILogger<ExceptionHandler> logger)
     : IExceptionHandler
 {
@@ -37,7 +36,6 @@ internal sealed class ExceptionHandler(IProblemDetailsService problemDetails, IL
             {
                 Status = status,
                 Title = title,
-                // Mensagem de erro interno não vaza para o cliente.
                 Detail = status == StatusCodes.Status500InternalServerError ? null : exception.Message,
             },
         });

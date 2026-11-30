@@ -1,9 +1,3 @@
-// Teste de carga da ingestão de posições.
-//
-//   MODE=single  -> uma posição por requisição (POST /api/positions), taxa crescente
-//   MODE=batch   -> lotes de BATCH posições por requisição (POST /api/positions/batch)
-//
-// Exemplo: docker run --rm -i --network host -e MODE=single grafana/k6 run - < loadtest/positions.js
 import http from 'k6/http';
 import { check } from 'k6';
 import { Counter } from 'k6/metrics';
@@ -46,7 +40,6 @@ export function setup() {
   const token = login.json('accessToken');
   const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` };
 
-  // Cria a frota do teste (prefixo único por execução).
   const run = Date.now().toString(36);
   const ids = [];
   for (let i = 0; i < VEHICLES; i++) {

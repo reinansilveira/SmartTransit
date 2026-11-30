@@ -75,7 +75,7 @@ public class LineAndStopServiceTests
         var all = await _stopService.GetNearbyAsync(-10.90, -37.05, radiusMeters: 1_000_000, limit: 10);
         var close = await _stopService.GetNearbyAsync(-10.90, -37.05, radiusMeters: 1_200, limit: 10);
 
-        Assert.Equal(3, all.Count); // 1.000 km vira 5 km, que ainda cobre as três
+        Assert.Equal(3, all.Count);
         Assert.Equal(["A", "B"], close.Select(s => s.Name));
     }
 }

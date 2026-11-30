@@ -22,7 +22,6 @@ var configuration = builder.Configuration;
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(configuration);
 
-// Autenticação JWT. MapInboundClaims=false mantém "sub" e "role" com os nomes do token.
 var jwt = configuration.GetSection(JwtOptions.Section).Get<JwtOptions>() ?? new JwtOptions();
 if (jwt.SigningKey.Length < 32)
     throw new InvalidOperationException("Jwt:SigningKey precisa ter pelo menos 32 caracteres. Defina pela variável de ambiente Jwt__SigningKey.");
@@ -49,7 +48,6 @@ builder.Services.AddRequestTimeouts();
 builder.Services.Configure<FormOptions>(o => o.MultipartBodyLengthLimit = GtfsEndpoints.MaxFeedBytes);
 builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = GtfsEndpoints.MaxFeedBytes);
 
-// Limite por usuário (ou por IP, se anônimo) nas rotas públicas. Operação e equipamentos não entram no limite.
 var permitsPerMinute = configuration.GetValue("RateLimiting:PermitsPerMinute", 300);
 builder.Services.AddRateLimiter(options =>
 {
@@ -138,5 +136,4 @@ app.MapHub<TrackingHub>(TrackingHub.Path);
 await DatabaseInitializer.InitializeAsync(app);
 await app.RunAsync();
 
-/// <summary>Exposto para os testes de integração (WebApplicationFactory).</summary>
 public partial class Program;

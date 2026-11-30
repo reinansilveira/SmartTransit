@@ -23,7 +23,6 @@ public interface IStopRepository
     Task<IReadOnlyList<Stop>> GetByGtfsIdsAsync(IReadOnlyCollection<string> gtfsIds, CancellationToken ct = default);
     Task<(IReadOnlyList<Stop> Items, int Total)> ListAsync(string? search, PageRequest page, CancellationToken ct = default);
 
-    /// <summary>Paradas dentro do raio, da mais próxima para a mais distante.</summary>
     Task<IReadOnlyList<StopWithDistance>> GetNearbyAsync(GeoCoordinate center, double radiusMeters, int limit, CancellationToken ct = default);
 
     Task<bool> IsUsedByAnyLineAsync(long stopId, CancellationToken ct = default);

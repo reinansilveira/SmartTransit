@@ -28,7 +28,6 @@ public class ArrivalServiceTests
         _service = new ArrivalService(_stops, _lines, _vehicles, _live, _history,
             new MemoryCache(new MemoryCacheOptions()), Options.Create(new TrackingOptions()), _clock);
 
-        // Paradas a cada ~1,1 km rumo ao norte.
         for (var i = 0; i < 4; i++)
             _stops.Seed($"P{i}", i * 0.01, 0);
 
@@ -57,7 +56,7 @@ public class ArrivalServiceTests
         Assert.Equal(["PERTO", "LONGE"], result.Arrivals.Select(a => a.VehiclePrefix));
         var perto = result.Arrivals[0];
         Assert.Equal(0, perto.StopsAway);
-        Assert.InRange(perto.EtaSeconds, 50, 60); // ~556 m a 36 km/h (média da linha)
+        Assert.InRange(perto.EtaSeconds, 50, 60);
         Assert.Equal(_clock.GetUtcNow().AddSeconds(perto.EtaSeconds), perto.ExpectedAt);
     }
 

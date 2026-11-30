@@ -5,16 +5,10 @@ namespace SmartTransit.Application.Gtfs;
 
 public sealed record GtfsStop(string Id, string? Code, string Name, double Latitude, double Longitude);
 
-/// <param name="StopIds">Itinerário da viagem mais completa do sentido de ida (direction_id = 0).</param>
 public sealed record GtfsRoute(string Id, string Code, string Name, string? Color, IReadOnlyList<string> StopIds);
 
 public sealed record GtfsFeed(IReadOnlyList<GtfsStop> Stops, IReadOnlyList<GtfsRoute> Routes, int SkippedRows);
 
-/// <summary>
-/// Converte stops.txt, routes.txt, trips.txt e stop_times.txt no modelo do SmartTransit.
-/// Uma linha GTFS (route) tem várias viagens (trips); como o domínio guarda um itinerário por linha,
-/// usa a viagem de ida com mais paradas.
-/// </summary>
 public static class GtfsFeedParser
 {
     public static GtfsFeed Parse(GtfsFeedSource source)
@@ -24,7 +18,6 @@ public static class GtfsFeedParser
         var stops = new List<GtfsStop>();
         foreach (var row in ReadRequired(source, "stops.txt"))
         {
-            // location_type 0 (ou vazio) = ponto de embarque. Estações, entradas etc. ficam de fora.
             if (row["location_type"] is { } type && type != "0")
                 continue;
 
@@ -41,7 +34,6 @@ public static class GtfsFeedParser
 
         var routeRows = ReadRequired(source, "routes.txt").ToList();
 
-        // trip_id -> (route_id, sentido)
         var trips = new Dictionary<string, (string RouteId, string Direction)>();
         foreach (var row in ReadRequired(source, "trips.txt"))
         {

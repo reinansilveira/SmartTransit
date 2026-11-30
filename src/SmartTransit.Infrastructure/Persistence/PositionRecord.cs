@@ -1,6 +1,5 @@
 namespace SmartTransit.Infrastructure.Persistence;
 
-/// <summary>Linha da tabela de histórico. Gravada via COPY binário, não pelo change tracker.</summary>
 internal sealed class PositionRecord
 {
     public long Id { get; set; }

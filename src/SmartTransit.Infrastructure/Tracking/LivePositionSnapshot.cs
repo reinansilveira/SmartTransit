@@ -4,7 +4,6 @@ using SmartTransit.Domain.Tracking;
 
 namespace SmartTransit.Infrastructure.Tracking;
 
-/// <summary>Formato compacto da última posição guardada no Redis.</summary>
 internal sealed record LivePositionSnapshot(long V, long? L, double La, double Lo, double S, double? H, long T, long R)
 {
     public static string Serialize(VehiclePosition p) => JsonSerializer.Serialize(new LivePositionSnapshot(

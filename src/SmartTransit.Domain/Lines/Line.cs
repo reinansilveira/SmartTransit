@@ -9,12 +9,10 @@ public partial class Line
 
     public long Id { get; private set; }
 
-    /// <summary>Número da linha que aparece no letreiro, ex.: "101".</summary>
     public string Code { get; private set; } = null!;
 
     public string Name { get; private set; } = null!;
 
-    /// <summary>Cor em hexadecimal sem "#", como no GTFS (route_color).</summary>
     public string? Color { get; private set; }
 
     public string? GtfsId { get; private set; }
@@ -36,7 +34,6 @@ public partial class Line
         Color = NormalizeColor(color);
     }
 
-    /// <summary>Substitui o itinerário inteiro, mantendo a ordem recebida.</summary>
     public void SetStops(IReadOnlyList<long> stopIds)
     {
         var duplicated = stopIds.GroupBy(id => id).FirstOrDefault(g => g.Count() > 1);
@@ -46,7 +43,6 @@ public partial class Line
         Resequence(stopIds.ToList());
     }
 
-    /// <summary>Insere uma parada no itinerário. Sem posição, vai para o final.</summary>
     public void AddStop(long stopId, int? position = null)
     {
         if (_stops.Any(s => s.StopId == stopId))
@@ -68,7 +64,6 @@ public partial class Line
 
     public bool Serves(long stopId) => _stops.Any(s => s.StopId == stopId);
 
-    // Reaproveita as instâncias existentes para o EF gerar UPDATE de sequência em vez de DELETE + INSERT.
     private void Resequence(List<long> orderedStopIds)
     {
         var byStop = _stops.ToDictionary(s => s.StopId);

@@ -6,11 +6,6 @@ using StackExchange.Redis;
 
 namespace SmartTransit.Infrastructure.Tracking;
 
-/// <summary>
-/// Última posição de cada veículo no Redis:
-/// hash com o JSON da posição, hash com o horário (para descartar leituras fora de ordem),
-/// sorted set geográfico (GEOSEARCH) e um set de veículos por linha.
-/// </summary>
 internal sealed class RedisLivePositionStore(IConnectionMultiplexer redis) : ILivePositionStore
 {
     private const string LastKey = "st:pos:last";
@@ -19,7 +14,6 @@ internal sealed class RedisLivePositionStore(IConnectionMultiplexer redis) : ILi
     private const string VehicleLineKey = "st:pos:vline";
     private const string LineKeyPrefix = "st:pos:line:";
 
-    // Atômico no servidor: só grava se a leitura for mais nova que a guardada e mantém os índices coerentes.
     private const string UpsertScript = """
         local accepted = {}
         for i = 1, #ARGV, 6 do

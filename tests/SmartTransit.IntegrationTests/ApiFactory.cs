@@ -8,10 +8,6 @@ using Testcontainers.Redis;
 
 namespace SmartTransit.IntegrationTests;
 
-/// <summary>
-/// Sobe a API de verdade contra PostGIS e Redis em containers (Testcontainers).
-/// Um único ambiente é compartilhado por todos os testes; cada teste cria os próprios dados.
-/// </summary>
 public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
     public const string AdminEmail = "admin@teste.dev";

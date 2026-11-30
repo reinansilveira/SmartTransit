@@ -9,7 +9,6 @@ public class Stop
     public string Name { get; private set; } = null!;
     public string? Code { get; private set; }
 
-    /// <summary>Identificador da parada no feed GTFS de origem, quando importada.</summary>
     public string? GtfsId { get; private set; }
 
     public double Latitude { get; private set; }

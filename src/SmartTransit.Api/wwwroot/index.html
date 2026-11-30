@@ -59,8 +59,8 @@
     maxZoom: 19, attribution: '&copy; OpenStreetMap'
   }).addTo(map);
 
-  const lines = new Map();      // id -> { data, layer, visible }
-  const buses = new Map();      // vehicleId -> marker
+  const lines = new Map();
+  const buses = new Map();
   let selectedStop = null, received = 0;
 
   const color = id => '#' + (lines.get(id)?.data.color ?? '64748B');

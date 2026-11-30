@@ -4,10 +4,6 @@ using SmartTransit.Application.Abstractions;
 
 namespace SmartTransit.Infrastructure.Tracking;
 
-/// <summary>
-/// Evita uma consulta ao banco por posição recebida. Veículos inexistentes também ficam em cache
-/// (por menos tempo) para um equipamento mal configurado não martelar o banco.
-/// </summary>
 internal sealed class VehicleDirectory(IMemoryCache cache, IServiceScopeFactory scopeFactory) : IVehicleDirectory
 {
     private static readonly TimeSpan FoundTtl = TimeSpan.FromMinutes(1);
