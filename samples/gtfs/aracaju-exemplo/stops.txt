@@ -1,0 +1,13 @@
+stop_id,stop_code,stop_name,stop_lat,stop_lon,location_type
+S01,1001,Mercado Municipal,-10.9068,-37.0497,0
+S02,1002,Praça Fausto Cardoso,-10.9112,-37.0512,0
+S03,1003,Av. Barão de Maruim,-10.9178,-37.0530,0
+S04,1004,Av. Hermes Fontes,-10.9290,-37.0610,0
+S05,1005,Shopping Jardins,-10.9440,-37.0560,0
+S06,1006,Treze de Julho (Beira Mar),-10.9330,-37.0470,0
+S07,1007,Shopping Riomar,-10.9660,-37.0485,0
+S08,1008,Orla de Atalaia (Arcos),-10.9850,-37.0450,0
+S09,1009,Terminal Rodoviário,-10.9218,-37.0868,0
+S10,1010,Siqueira Campos,-10.9190,-37.0660,0
+S11,1011,Av. Tancredo Neves,-10.9670,-37.0570,0
+EST1,,Estação de exemplo (não é ponto de embarque),-10.9100,-37.0500,1
