@@ -42,30 +42,45 @@ public sealed class RealtimeFeedIngestion(
     public async Task<RealtimeIngestResult> IngestAsync(IReadOnlyList<RealtimeVehicleReading> readings,
         CancellationToken ct = default)
     {
-        var fresh = readings
+        var latest = readings
+            .Where(r => !string.IsNullOrWhiteSpace(r.VehicleId))
             .GroupBy(r => r.VehicleId, StringComparer.Ordinal)
             .Select(g => g.MaxBy(r => r.RecordedAt)!)
-            .Where(checkpoint.IsNew)
             .ToList();
+        var fresh = latest.Where(checkpoint.IsNew).ToList();
+        var unchanged = latest.Count - fresh.Count;
 
         if (fresh.Count == 0)
-            return new RealtimeIngestResult(readings.Count, 0, readings.Count, 0, 0, 0);
+            return new RealtimeIngestResult(readings.Count, 0, unchanged, readings.Count - latest.Count, 0, 0);
+
+        var rejected = readings.Count - latest.Count;
+        var withoutFix = fresh.Where(r => r.Latitude == 0 && r.Longitude == 0).ToList();
+        rejected += withoutFix.Count;
+        fresh = fresh.Except(withoutFix).ToList();
 
         var routes = await GetRouteLookupAsync(ct);
         var known = (await vehicles.GetByExternalIdsAsync(fresh.Select(r => r.VehicleId).ToList(), ct))
             .ToDictionary(v => v.ExternalId!, StringComparer.Ordinal);
+        var newPrefixes = fresh.Where(r => !known.ContainsKey(r.VehicleId))
+            .Select(r => Vehicle.PrefixForExternalId(r.VehicleId)).Distinct().ToList();
+        var takenPrefixes = new HashSet<string>(await vehicles.GetTakenPrefixesAsync(newPrefixes, ct));
 
         var created = 0;
         var withoutLine = 0;
         var reassigned = new List<Vehicle>();
-        foreach (var reading in fresh)
+        foreach (var reading in fresh.ToList())
         {
             long? lineId = reading.RouteId is not null && routes.TryGetValue(reading.RouteId, out var id) ? id : null;
-            if (lineId is null)
-                withoutLine++;
 
             if (!known.TryGetValue(reading.VehicleId, out var vehicle))
             {
+                if (!takenPrefixes.Add(Vehicle.PrefixForExternalId(reading.VehicleId)))
+                {
+                    fresh.Remove(reading);
+                    rejected++;
+                    continue;
+                }
+
                 vehicle = Vehicle.FromRealtimeFeed(reading.VehicleId, lineId);
                 vehicles.Add(vehicle);
                 known[reading.VehicleId] = vehicle;
@@ -76,6 +91,9 @@ public sealed class RealtimeFeedIngestion(
                 vehicle.AssignToLine(lineId);
                 reassigned.Add(vehicle);
             }
+
+            if (lineId is null)
+                withoutLine++;
         }
 
         await unitOfWork.SaveChangesAsync(ct);
@@ -84,7 +102,6 @@ public sealed class RealtimeFeedIngestion(
 
         var now = clock.GetUtcNow();
         var enqueued = 0;
-        var rejected = 0;
         foreach (var reading in fresh)
         {
             var vehicle = known[reading.VehicleId];
@@ -116,8 +133,7 @@ public sealed class RealtimeFeedIngestion(
 
         metrics.Received.Add(enqueued);
         metrics.Rejected.Add(rejected);
-        return new RealtimeIngestResult(readings.Count, enqueued, readings.Count - fresh.Count, rejected, created,
-            withoutLine);
+        return new RealtimeIngestResult(readings.Count, enqueued, unchanged, rejected, created, withoutLine);
     }
 
     private async Task<IReadOnlyDictionary<string, long>> GetRouteLookupAsync(CancellationToken ct) =>

@@ -116,6 +116,9 @@ internal sealed class FakeVehicleRepository : IVehicleRepository
     public Task<bool> PrefixExistsAsync(string prefix, long? exceptId, CancellationToken ct = default) =>
         Task.FromResult(Items.Any(v => v.Prefix == prefix && v.Id != exceptId));
 
+    public Task<IReadOnlySet<string>> GetTakenPrefixesAsync(IReadOnlyCollection<string> prefixes, CancellationToken ct = default) =>
+        Task.FromResult<IReadOnlySet<string>>(Items.Select(v => v.Prefix).Where(prefixes.Contains).ToHashSet());
+
     public void Add(Vehicle vehicle)
     {
         EntityId.With(vehicle, _nextId++);

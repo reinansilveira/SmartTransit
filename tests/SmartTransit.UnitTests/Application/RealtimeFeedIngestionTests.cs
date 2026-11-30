@@ -94,4 +94,39 @@ public class RealtimeFeedIngestionTests
         Assert.Equal(0, result.VehiclesCreated);
         Assert.Single(_vehicles.Items);
     }
+
+    [Fact]
+    public async Task Id_externo_longo_vira_prefixo_de_32_caracteres()
+    {
+        var uuid = "3f2b8c1e-9d4a-4f6b-a1c2-7e5d9b0a4c11";
+
+        var result = await _ingestion.IngestAsync([Reading(uuid, "5401")]);
+
+        var vehicle = Assert.Single(_vehicles.Items);
+        Assert.Equal(1, result.Enqueued);
+        Assert.Equal(uuid, vehicle.ExternalId);
+        Assert.Equal(Vehicle.MaxPrefixLength, vehicle.Prefix.Length);
+    }
+
+    [Fact]
+    public async Task Prefixo_ja_usado_recusa_so_aquele_onibus()
+    {
+        _vehicles.Add(new Vehicle("21303", "Cadastrado à mão"));
+
+        var result = await _ingestion.IngestAsync([Reading("21303", "5401"), Reading("11192", "9501")]);
+
+        Assert.Equal((1, 1, 1), (result.Enqueued, result.Rejected, result.VehiclesCreated));
+        Assert.Equal(2, _vehicles.Items.Count);
+    }
+
+    [Fact]
+    public async Task Gps_sem_sinal_em_zero_zero_e_recusado()
+    {
+        var semSinal = Reading("21303", "5401") with { Latitude = 0, Longitude = 0 };
+
+        var result = await _ingestion.IngestAsync([semSinal, Reading("11192", "9501")]);
+
+        Assert.Equal((1, 1), (result.Enqueued, result.Rejected));
+        Assert.DoesNotContain(_vehicles.Items, v => v.ExternalId == "21303");
+    }
 }

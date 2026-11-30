@@ -52,6 +52,7 @@ public interface IVehicleRepository
     Task<IReadOnlyList<Vehicle>> GetByExternalIdsAsync(IReadOnlyCollection<string> externalIds, CancellationToken ct = default);
     Task<(IReadOnlyList<Vehicle> Items, int Total)> ListAsync(long? lineId, PageRequest page, CancellationToken ct = default);
     Task<bool> PrefixExistsAsync(string prefix, long? exceptId, CancellationToken ct = default);
+    Task<IReadOnlySet<string>> GetTakenPrefixesAsync(IReadOnlyCollection<string> prefixes, CancellationToken ct = default);
     void Add(Vehicle vehicle);
     void Remove(Vehicle vehicle);
 }
