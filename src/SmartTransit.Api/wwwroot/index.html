@@ -24,6 +24,8 @@
     .arrival small { color: var(--muted); display: block; }
     .eta { font-weight: 700; font-size: 18px; color: var(--accent); white-space: nowrap; }
     .hint { color: var(--muted); font-size: 13px; }
+    .search { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; margin-bottom: 6px; }
+    #lines.many { max-height: 38vh; overflow-y: auto; overflow-x: hidden; }
     a { color: var(--accent); }
     #map { height: 100%; }
     @media (max-width: 720px) {
@@ -39,10 +41,11 @@
     <div class="status" id="status">Conectando…</div>
 
     <h2>Linhas</h2>
+    <input id="search" class="search" type="search" placeholder="Buscar linha pelo número ou nome" hidden>
     <div id="lines"></div>
 
     <h2>Próximos ônibus</h2>
-    <div id="arrivals"><p class="hint">Clique em uma parada no mapa.</p></div>
+    <div id="arrivals"><p class="hint">Clique no mapa para ver as paradas próximas e escolha uma.</p></div>
 
     <h2>API</h2>
     <p class="hint"><a href="/docs">Documentação interativa</a> · <a href="/health/ready">Saúde</a></p>
@@ -54,17 +57,32 @@
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
 <script>
-  const map = L.map('map', { zoomControl: true });
+  const map = L.map('map', { zoomControl: true, preferCanvas: true });
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: '&copy; OpenStreetMap'
   }).addTo(map);
 
-  const lines = new Map();      // id -> { data, layer, visible }
-  const buses = new Map();      // vehicleId -> marker
-  let selectedStop = null, received = 0;
+  const SMALL_NETWORK = 20;
+  const lines = new Map();
+  const buses = new Map();
+  const nearbyLayer = L.layerGroup().addTo(map);
+  let manyLines = false, selectedStop = null, received = 0, centered = false;
 
-  const color = id => '#' + (lines.get(id)?.data.color ?? '64748B');
+  const colorCache = new Map();
+  const color = id => {
+    if (colorCache.has(id)) return colorCache.get(id);
+    const summary = lines.get(id)?.summary;
+    if (!summary) return '#64748B';
+    const hex = summary.color ?? '64748B';
+    const [r, g, b] = [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16));
+    const dark = 0.2126 * r + 0.7152 * g + 0.0722 * b < 90;
+    const hue = [...summary.code].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+    const result = dark ? `hsl(${hue} 75% 55%)` : '#' + hex;
+    colorCache.set(id, result);
+    return result;
+  };
   const el = (tag, attrs = {}, text) => Object.assign(document.createElement(tag), attrs, text ? { textContent: text } : {});
+  const anySelected = () => [...lines.values()].some(l => l.visible);
 
   async function getJson(url) {
     const res = await fetch(url);
@@ -73,68 +91,130 @@
   }
 
   async function loadLines() {
-    const page = await getJson('/api/lines?pageSize=200');
-    const bounds = L.latLngBounds([]);
-    const list = document.getElementById('lines');
-
-    for (const summary of page.items) {
-      const line = await getJson('/api/lines/' + summary.id);
-      const points = line.stops.map(s => [s.latitude, s.longitude]);
-      const layer = L.layerGroup().addTo(map);
-      L.polyline(points, { color: '#' + (line.color ?? '64748B'), weight: 5, opacity: .7 }).addTo(layer);
-
-      for (const stop of line.stops) {
-        L.circleMarker([stop.latitude, stop.longitude], { radius: 6, color: '#fff', weight: 2, fillColor: '#0f172a', fillOpacity: 1 })
-          .bindTooltip(stop.name)
-          .on('click', () => selectStop(stop.stopId, stop.name))
-          .addTo(layer);
-        bounds.extend([stop.latitude, stop.longitude]);
-      }
-      lines.set(line.id, { data: line, layer, visible: true });
-
-      const row = el('label', { className: 'line' });
-      const check = el('input', { type: 'checkbox', checked: true });
-      check.onchange = () => toggleLine(line.id, check.checked);
-      const badge = el('span', { className: 'badge' }, line.code);
-      badge.style.background = '#' + (line.color ?? '64748B');
-      row.append(check, badge, el('span', {}, line.name));
-      list.append(row);
+    for (let page = 1; ; page++) {
+      const result = await getJson(`/api/lines?pageSize=200&page=${page}`);
+      result.items.forEach(summary => lines.set(summary.id, { summary, layer: null, visible: false }));
+      if (page >= result.totalPages) break;
     }
 
-    if (bounds.isValid()) map.fitBounds(bounds, { padding: [30, 30] });
-    else map.setView([-10.93, -37.06], 13);
+    manyLines = lines.size > SMALL_NETWORK;
+    renderLineList('');
+    if (manyLines) {
+      const search = document.getElementById('search');
+      search.hidden = false;
+      search.oninput = () => renderLineList(search.value.trim().toLowerCase());
+      document.getElementById('lines').classList.add('many');
+      return;
+    }
+
+    const bounds = L.latLngBounds([]);
+    for (const id of lines.keys()) {
+      const layer = await showLine(id);
+      layer.eachLayer(l => l.getLatLng && bounds.extend(l.getLatLng()));
+    }
+    if (bounds.isValid()) {
+      map.fitBounds(bounds, { padding: [30, 30] });
+      centered = true;
+    }
   }
 
-  function toggleLine(id, visible) {
+  function renderLineList(filter) {
+    const list = document.getElementById('lines');
+    const matches = [...lines.values()]
+      .filter(l => !filter || l.summary.code.toLowerCase().includes(filter) || l.summary.name.toLowerCase().includes(filter))
+      .sort((a, b) => (b.visible - a.visible) || a.summary.code.localeCompare(b.summary.code, 'pt-BR', { numeric: true }))
+      .slice(0, manyLines ? 60 : undefined);
+
+    list.replaceChildren(...matches.map(line => {
+      const row = el('label', { className: 'line' });
+      const check = el('input', { type: 'checkbox', checked: line.visible || !manyLines });
+      check.onchange = () => check.checked ? showLine(line.summary.id) : hideLine(line.summary.id);
+      const badge = el('span', { className: 'badge' }, line.summary.code);
+      badge.style.background = color(line.summary.id);
+      row.append(check, badge, el('span', {}, line.summary.name));
+      return row;
+    }));
+    if (manyLines && matches.length === 60) list.append(el('p', { className: 'hint' }, 'Refine a busca para ver mais linhas.'));
+  }
+
+  async function showLine(id) {
     const line = lines.get(id);
-    line.visible = visible;
-    visible ? line.layer.addTo(map) : line.layer.remove();
-    for (const [, marker] of buses) {
-      if (marker.lineId === id) visible ? marker.addTo(map) : marker.remove();
+    if (!line.layer) {
+      const detail = await getJson('/api/lines/' + id);
+      line.layer = L.layerGroup();
+      L.polyline(detail.stops.map(s => [s.latitude, s.longitude]), { color: color(id), weight: 5, opacity: .75 }).addTo(line.layer);
+      for (const stop of detail.stops) stopMarker(stop.stopId, stop.name, stop.latitude, stop.longitude).addTo(line.layer);
     }
+    line.visible = true;
+    line.layer.addTo(map);
+    refreshBusVisibility();
+    if (manyLines) map.fitBounds(L.featureGroup(line.layer.getLayers()).getBounds(), { padding: [30, 30] });
+    return line.layer;
+  }
+
+  function hideLine(id) {
+    const line = lines.get(id);
+    line.visible = false;
+    line.layer?.remove();
+    refreshBusVisibility();
+  }
+
+  function stopMarker(id, name, lat, lon) {
+    return L.circleMarker([lat, lon], { radius: 6, color: '#fff', weight: 2, fillColor: '#0f172a', fillOpacity: 1 })
+      .bindTooltip(name)
+      .on('click', e => { L.DomEvent.stopPropagation(e); selectStop(id); });
+  }
+
+  function busVisible(lineId) {
+    return manyLines ? !anySelected() || lines.get(lineId)?.visible === true : lines.get(lineId)?.visible !== false;
+  }
+
+  const busRadius = () => !manyLines ? 9 : anySelected() ? 8 : 5;
+
+  function refreshBusVisibility() {
+    for (const marker of buses.values()) placeBus(marker);
+  }
+
+  function placeBus(marker) {
+    if (!busVisible(marker.lineId)) {
+      marker.remove();
+      return;
+    }
+    marker.setRadius(busRadius());
+    marker.addTo(map).bringToFront();
   }
 
   function updateBus(p) {
     let marker = buses.get(p.vehicleId);
     if (!marker) {
-      marker = L.circleMarker([p.latitude, p.longitude], { radius: 9, color: '#fff', weight: 2, fillColor: color(p.lineId), fillOpacity: 1 });
-      marker.lineId = p.lineId;
+      marker = L.circleMarker([p.latitude, p.longitude],
+        { radius: busRadius(), color: '#fff', weight: manyLines ? 1 : 2, fillColor: color(p.lineId), fillOpacity: 1 });
       buses.set(p.vehicleId, marker);
-      if (lines.get(p.lineId)?.visible !== false) marker.addTo(map);
     }
+    marker.lineId = p.lineId;
     marker.setLatLng([p.latitude, p.longitude]);
-    marker.bindTooltip(`Veículo ${p.vehicleId} · ${Math.round(p.speedKmh)} km/h`);
+    const code = lines.get(p.lineId)?.summary.code;
+    marker.bindTooltip(`${code ? 'Linha ' + code + ' · ' : ''}${Math.round(p.speedKmh)} km/h`);
+    placeBus(marker);
   }
 
-  async function selectStop(id, name) {
-    selectedStop = { id, name };
+  async function showNearbyStops(latlng) {
+    nearbyLayer.clearLayers();
+    const stops = await getJson(`/api/stops/nearby?lat=${latlng.lat}&lon=${latlng.lng}&radius=400&limit=15`);
+    L.circle(latlng, { radius: 400, color: '#38bdf8', weight: 1, fillOpacity: .05 }).addTo(nearbyLayer);
+    stops.forEach(s => stopMarker(s.id, s.name, s.latitude, s.longitude).addTo(nearbyLayer));
+    if (stops.length === 0) document.getElementById('arrivals').replaceChildren(el('p', { className: 'hint' }, 'Nenhuma parada a 400 m daqui.'));
+  }
+
+  async function selectStop(id) {
+    selectedStop = id;
     await refreshArrivals();
   }
 
   async function refreshArrivals() {
     if (!selectedStop) return;
     const box = document.getElementById('arrivals');
-    const data = await getJson(`/api/stops/${selectedStop.id}/arrivals`);
+    const data = await getJson(`/api/stops/${selectedStop}/arrivals`);
     box.replaceChildren(el('p', { className: 'hint' }, data.stopName));
     if (data.arrivals.length === 0) box.append(el('p', { className: 'hint' }, 'Nenhum ônibus a caminho agora.'));
 
@@ -151,6 +231,24 @@
     }
   }
 
+  function updateStatus() {
+    document.getElementById('status').innerHTML = `Ao vivo · <b>${buses.size}</b> ônibus · ${received} posições recebidas`;
+  }
+
+  function centerOnFleet(positions) {
+    if (centered || positions.length === 0) return;
+    centered = true;
+    if (manyLines && !anySelected())
+      map.fitBounds(L.latLngBounds(positions.map(p => [p.latitude, p.longitude])), { padding: [20, 20] });
+  }
+
+  async function loadLivePositions() {
+    const positions = await getJson('/api/vehicles/live');
+    positions.forEach(updateBus);
+    updateStatus();
+    centerOnFleet(positions);
+  }
+
   async function connect() {
     const status = document.getElementById('status');
     const hub = new signalR.HubConnectionBuilder().withUrl('/hubs/tracking').withAutomaticReconnect().build();
@@ -158,19 +256,23 @@
     hub.on('Positions', positions => {
       received += positions.length;
       positions.forEach(updateBus);
-      status.innerHTML = `Ao vivo · <b>${buses.size}</b> ônibus · ${received} posições recebidas`;
+      updateStatus();
+      centerOnFleet(positions);
     });
     hub.onreconnecting(() => status.textContent = 'Reconectando…');
     hub.onreconnected(() => hub.invoke('SubscribeToFleet'));
 
     await hub.start();
     await hub.invoke('SubscribeToFleet');
-    status.textContent = 'Ao vivo · aguardando posições…';
+    if (buses.size === 0) status.textContent = 'Ao vivo · aguardando posições…';
   }
 
   (async () => {
     try {
+      map.setView([-15.8, -47.9], 4);
+      map.on('click', e => showNearbyStops(e.latlng));
       await loadLines();
+      await loadLivePositions();
       await connect();
       setInterval(refreshArrivals, 10000);
     } catch (err) {

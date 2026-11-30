@@ -5,7 +5,6 @@ using SmartTransit.Domain.Tracking;
 
 namespace SmartTransit.Infrastructure.Tracking;
 
-/// <summary>Alternativa sem Redis para rodar localmente com uma única instância.</summary>
 internal sealed class InMemoryLivePositionStore : ILivePositionStore
 {
     private readonly ConcurrentDictionary<long, VehiclePosition> _positions = new();
@@ -26,6 +25,9 @@ internal sealed class InMemoryLivePositionStore : ILivePositionStore
 
     public Task<VehiclePosition?> GetAsync(long vehicleId, CancellationToken ct = default) =>
         Task.FromResult(_positions.GetValueOrDefault(vehicleId));
+
+    public Task<IReadOnlyList<VehiclePosition>> GetAllAsync(CancellationToken ct = default) =>
+        Task.FromResult<IReadOnlyList<VehiclePosition>>(_positions.Values.ToList());
 
     public Task<IReadOnlyList<VehiclePosition>> GetByLineAsync(long lineId, CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<VehiclePosition>>(_positions.Values.Where(p => p.LineId == lineId).ToList());

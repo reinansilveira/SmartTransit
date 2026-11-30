@@ -85,6 +85,12 @@ public sealed class TrackingService(
         return LivePositionResponse.From(position);
     }
 
+    public async Task<IReadOnlyList<LivePositionResponse>> GetLiveAllAsync(CancellationToken ct = default)
+    {
+        var positions = await liveStore.GetAllAsync(ct);
+        return positions.Where(IsFresh).Select(LivePositionResponse.From).ToList();
+    }
+
     public async Task<IReadOnlyList<LivePositionResponse>> GetLiveByLineAsync(long lineId, CancellationToken ct = default)
     {
         var positions = await liveStore.GetByLineAsync(lineId, ct);

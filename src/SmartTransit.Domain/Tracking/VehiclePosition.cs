@@ -3,15 +3,12 @@ using SmartTransit.Domain.Geo;
 
 namespace SmartTransit.Domain.Tracking;
 
-/// <summary>Leitura de GPS enviada por um veículo. Imutável: o histórico só recebe inserções.</summary>
 public sealed record VehiclePosition
 {
     public const double MaxSpeedKmh = 150;
 
-    /// <summary>Tolerância para relógio do GPS adiantado em relação ao servidor.</summary>
     public static readonly TimeSpan MaxClockSkew = TimeSpan.FromMinutes(2);
 
-    /// <summary>Leituras mais velhas que isso são descartadas: não servem para tempo real.</summary>
     public static readonly TimeSpan MaxAge = TimeSpan.FromHours(24);
 
     public long VehicleId { get; }
@@ -52,7 +49,6 @@ public sealed record VehiclePosition
             now.ToUniversalTime());
     }
 
-    /// <summary>Reconstrói uma posição já validada (leitura do cache ou do banco).</summary>
     public static VehiclePosition Restore(long vehicleId, long? lineId, GeoCoordinate location, double speedKmh,
         double? heading, DateTimeOffset recordedAt, DateTimeOffset receivedAt) =>
         new(vehicleId, lineId, location, speedKmh, heading, recordedAt, receivedAt);

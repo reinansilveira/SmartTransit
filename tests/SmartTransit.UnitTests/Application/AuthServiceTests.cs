@@ -77,7 +77,6 @@ public class AuthServiceTests
         await Assert.ThrowsAsync<AuthenticationFailedException>(() =>
             _service.RefreshAsync(new RefreshRequest(login.RefreshToken)));
 
-        // O token legítimo mais novo também caiu: o atacante e a vítima precisam logar de novo.
         await Assert.ThrowsAsync<AuthenticationFailedException>(() =>
             _service.RefreshAsync(new RefreshRequest(refreshed.RefreshToken)));
     }

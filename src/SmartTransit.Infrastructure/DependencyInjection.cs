@@ -7,6 +7,7 @@ using SmartTransit.Infrastructure.Persistence;
 using SmartTransit.Infrastructure.Persistence.Repositories;
 using SmartTransit.Infrastructure.Security;
 using SmartTransit.Infrastructure.Tracking;
+using SmartTransit.Infrastructure.Tracking.Realtime;
 using StackExchange.Redis;
 
 namespace SmartTransit.Infrastructure;
@@ -50,6 +51,13 @@ public static class DependencyInjection
         services.AddSingleton<IVehicleDirectory, VehicleDirectory>();
         services.AddOptions<TrackingOptions>().Bind(configuration.GetSection(TrackingOptions.Section));
         services.AddHostedService<PositionWriterService>();
+        services.AddHostedService<HistoryRetentionService>();
+
+        services.AddOptions<GtfsRealtimeOptions>().Bind(configuration.GetSection(GtfsRealtimeOptions.Section));
+        services.AddHttpClient<IRealtimeVehicleFeed, GtfsRealtimeVehicleFeed>(http => http.Timeout = TimeSpan.FromSeconds(20));
+        var realtime = configuration.GetSection(GtfsRealtimeOptions.Section).Get<GtfsRealtimeOptions>();
+        if (realtime is { Enabled: true, VehiclePositionsUrl.Length: > 0 })
+            services.AddHostedService<GtfsRealtimePoller>();
 
         services.AddOptions<JwtOptions>().Bind(configuration.GetSection(JwtOptions.Section))
             .ValidateDataAnnotations().ValidateOnStart();

@@ -8,7 +8,7 @@ namespace SmartTransit.UnitTests.Application;
 
 public class GtfsTests
 {
-    private static readonly string SampleFeed = Path.Combine(AppContext.BaseDirectory, "samples", "aracaju-exemplo");
+    private static readonly string SampleFeed = Path.Combine(AppContext.BaseDirectory, "fixtures", "gtfs-minimo");
 
     [Fact]
     public void Leitor_csv_trata_aspas_virgulas_bom_e_crlf()
@@ -32,7 +32,7 @@ public class GtfsTests
 
         var feed = GtfsFeedParser.Parse(source);
 
-        Assert.Equal(11, feed.Stops.Count); // a "estação" (location_type=1) ficou de fora
+        Assert.Equal(11, feed.Stops.Count);
         var r001 = feed.Routes.Single(r => r.Id == "R001");
         Assert.Equal("001", r001.Code);
         Assert.Equal(["S01", "S02", "S03", "S06", "S05", "S07", "S08"], r001.StopIds);
@@ -71,5 +71,25 @@ public class GtfsTests
 
         Assert.Equal(11, stops.Items.Count);
         Assert.Equal(7, lines.Items.Single(l => l.Code == "001").Stops.Count);
+    }
+
+    [Fact]
+    public void Feed_de_Aracaju_gerado_do_OSM_tem_paradas_reais_e_linhas_consistentes()
+    {
+        using var source = GtfsFeedSource.FromDirectory(Path.Combine(AppContext.BaseDirectory, "samples", "aracaju"));
+
+        var feed = GtfsFeedParser.Parse(source);
+
+        Assert.Equal(0, feed.SkippedRows);
+        Assert.True(feed.Stops.Count > 400);
+        Assert.All(feed.Stops, s => Assert.InRange(s.Latitude, -11.2, -10.8));
+        var stopIds = feed.Stops.Select(s => s.Id).ToHashSet();
+        Assert.Equal(4, feed.Routes.Count);
+        Assert.All(feed.Routes, r =>
+        {
+            Assert.True(r.StopIds.Count >= 15);
+            Assert.All(r.StopIds, id => Assert.Contains(id, stopIds));
+            Assert.Equal(r.StopIds.Count, r.StopIds.Distinct().Count());
+        });
     }
 }

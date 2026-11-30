@@ -4,7 +4,6 @@ using SmartTransit.Domain.Tracking;
 
 namespace SmartTransit.Application.Abstractions;
 
-/// <summary>Histórico de posições (append-only, alto volume).</summary>
 public interface IPositionHistory
 {
     Task AppendAsync(IReadOnlyCollection<VehiclePosition> positions, CancellationToken ct = default);
@@ -12,19 +11,19 @@ public interface IPositionHistory
     Task<IReadOnlyList<VehiclePosition>> GetAsync(long vehicleId, DateTimeOffset from, DateTimeOffset to, int limit,
         CancellationToken ct = default);
 
-    /// <summary>Velocidade média dos veículos da linha em movimento desde <paramref name="since"/>.</summary>
     Task<double?> GetAverageSpeedKmhAsync(long lineId, DateTimeOffset since, CancellationToken ct = default);
+
+    Task<int> DeleteOlderThanAsync(DateTimeOffset cutoff, CancellationToken ct = default);
 }
 
 public sealed record VehicleNearby(VehiclePosition Position, double DistanceMeters);
 
-/// <summary>Última posição conhecida de cada veículo (Redis em produção).</summary>
 public interface ILivePositionStore
 {
-    /// <summary>Grava só as posições mais novas que as já guardadas e devolve as que foram aceitas.</summary>
     Task<IReadOnlyList<VehiclePosition>> UpsertAsync(IReadOnlyCollection<VehiclePosition> positions, CancellationToken ct = default);
 
     Task<VehiclePosition?> GetAsync(long vehicleId, CancellationToken ct = default);
+    Task<IReadOnlyList<VehiclePosition>> GetAllAsync(CancellationToken ct = default);
     Task<IReadOnlyList<VehiclePosition>> GetByLineAsync(long lineId, CancellationToken ct = default);
     Task<IReadOnlyList<VehicleNearby>> GetNearbyAsync(GeoCoordinate center, double radiusMeters, int limit, CancellationToken ct = default);
 }
@@ -44,7 +43,20 @@ public interface IPositionQueue
 
 public sealed record VehicleInfo(long Id, string Prefix, long? LineId);
 
-/// <summary>Consulta de veículos com cache, usada no caminho quente da ingestão.</summary>
+public sealed record RealtimeVehicleReading(
+    string VehicleId,
+    string? RouteId,
+    double Latitude,
+    double Longitude,
+    double? SpeedKmh,
+    double? Heading,
+    DateTimeOffset RecordedAt);
+
+public interface IRealtimeVehicleFeed
+{
+    Task<IReadOnlyList<RealtimeVehicleReading>> FetchAsync(CancellationToken ct = default);
+}
+
 public interface IVehicleDirectory
 {
     Task<VehicleInfo?> FindAsync(long vehicleId, CancellationToken ct = default);

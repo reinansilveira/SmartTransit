@@ -17,7 +17,6 @@ public sealed record UpdateLineRequest(
 
 public sealed record SetLineStopsRequest([property: Required] IReadOnlyList<long> StopIds);
 
-/// <param name="Position">Posição (1 = início). Sem valor, a parada vai para o final.</param>
 public sealed record AddLineStopRequest([property: Range(1, long.MaxValue)] long StopId, [property: Range(1, 10_000)] int? Position = null);
 
 public sealed record LineSummaryResponse(long Id, string Code, string Name, string? Color, int StopCount)

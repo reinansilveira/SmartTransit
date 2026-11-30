@@ -48,7 +48,7 @@ public class PositionBatchProcessorTests
 
         Assert.Empty(_broadcaster.Sent);
         Assert.Equal(Now, (await _live.GetAsync(1))!.RecordedAt);
-        Assert.Equal(2, _history.Items.Count); // o histórico guarda mesmo fora de ordem
+        Assert.Equal(2, _history.Items.Count);
     }
 
     [Fact]

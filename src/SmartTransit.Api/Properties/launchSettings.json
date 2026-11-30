@@ -10,6 +10,25 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
+    },
+    "bh": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "launchUrl": "",
+      "applicationUrl": "http://localhost:5096",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ConnectionStrings__Postgres": "Host=localhost;Port=5433;Database=smarttransit_bh;Username=smarttransit;Password=smarttransit;Maximum Pool Size=50",
+        "ConnectionStrings__Redis": "localhost:6380,defaultDatabase=1",
+        "SignalR__ChannelPrefix": "st-bh",
+        "Seed__GtfsDirectory": "",
+        "Seed__GtfsUrl": "https://s3.amazonaws.com/mobilibus-uploads/gtfs/GTFSBHTRANS.zip",
+        "Seed__VehiclesPerLine": "0",
+        "Simulator__Enabled": "false",
+        "GtfsRealtime__Enabled": "true",
+        "Tracking__HistoryRetention": "1.00:00:00"
+      }
     }
   }
 }

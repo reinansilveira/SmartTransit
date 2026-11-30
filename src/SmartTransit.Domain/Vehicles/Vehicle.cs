@@ -6,24 +6,36 @@ public class Vehicle
 {
     public long Id { get; private set; }
 
-    /// <summary>Prefixo pintado no ônibus, único na frota.</summary>
     public string Prefix { get; private set; } = null!;
 
     public string Model { get; private set; } = null!;
 
-    /// <summary>Linha em que o veículo está operando. Nulo quando está na garagem.</summary>
     public long? LineId { get; private set; }
+
+    public string? ExternalId { get; private set; }
 
     private Vehicle() { }
 
-    public Vehicle(string prefix, string model, long? lineId = null)
+    public Vehicle(string prefix, string model, long? lineId = null, string? externalId = null)
     {
         Update(prefix, model, lineId);
+        ExternalId = Guard.Optional(externalId, "Id externo", 64);
+    }
+
+    public const int MaxPrefixLength = 32;
+
+    public static Vehicle FromRealtimeFeed(string externalId, long? lineId) =>
+        new(PrefixForExternalId(externalId), "Ônibus (GTFS-Realtime)", lineId, externalId);
+
+    public static string PrefixForExternalId(string externalId)
+    {
+        var trimmed = externalId.Trim();
+        return (trimmed.Length <= MaxPrefixLength ? trimmed : trimmed[^MaxPrefixLength..]).ToUpperInvariant();
     }
 
     public void Update(string prefix, string model, long? lineId)
     {
-        Prefix = Guard.NotBlank(prefix, "Prefixo", 32).ToUpperInvariant();
+        Prefix = Guard.NotBlank(prefix, "Prefixo", MaxPrefixLength).ToUpperInvariant();
         Model = Guard.NotBlank(model, "Modelo", 100);
         LineId = lineId;
     }

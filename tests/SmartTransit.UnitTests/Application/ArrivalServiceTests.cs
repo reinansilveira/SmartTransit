@@ -28,7 +28,6 @@ public class ArrivalServiceTests
         _service = new ArrivalService(_stops, _lines, _vehicles, _live, _history,
             new MemoryCache(new MemoryCacheOptions()), Options.Create(new TrackingOptions()), _clock);
 
-        // Paradas a cada ~1,1 km rumo ao norte.
         for (var i = 0; i < 4; i++)
             _stops.Seed($"P{i}", i * 0.01, 0);
 
@@ -37,12 +36,12 @@ public class ArrivalServiceTests
         _lines.Add(_line);
     }
 
-    private async Task BusAtAsync(string prefix, double latitude, TimeSpan age)
+    private async Task BusAtAsync(string prefix, double latitude, TimeSpan age, double speedKmh = 30)
     {
         var vehicle = new Vehicle(prefix, "Ônibus", _line.Id);
         _vehicles.Add(vehicle);
         var at = _clock.GetUtcNow() - age;
-        await _live.UpsertAsync([VehiclePosition.Create(vehicle.Id, _line.Id, new GeoCoordinate(latitude, 0), 30, 0, at, at)]);
+        await _live.UpsertAsync([VehiclePosition.Create(vehicle.Id, _line.Id, new GeoCoordinate(latitude, 0), speedKmh, 0, at, at)]);
     }
 
     [Fact]
@@ -57,8 +56,21 @@ public class ArrivalServiceTests
         Assert.Equal(["PERTO", "LONGE"], result.Arrivals.Select(a => a.VehiclePrefix));
         var perto = result.Arrivals[0];
         Assert.Equal(0, perto.StopsAway);
-        Assert.InRange(perto.EtaSeconds, 50, 60); // ~556 m a 36 km/h (média da linha)
+        Assert.InRange(perto.EtaSeconds, 50, 60);
         Assert.Equal(_clock.GetUtcNow().AddSeconds(perto.EtaSeconds), perto.ExpectedAt);
+    }
+
+    [Fact]
+    public async Task Ordena_pelo_horario_previsto_e_nao_pelo_tempo_de_viagem()
+    {
+        await BusAtAsync("LEITURA-ANTIGA", 0.000, TimeSpan.FromMinutes(3));
+        await BusAtAsync("LEITURA-NOVA", 0.012, TimeSpan.Zero);
+
+        var result = await _service.GetArrivalsAsync(stopId: 3, limit: 10);
+
+        Assert.Equal(["LEITURA-ANTIGA", "LEITURA-NOVA"], result.Arrivals.Select(a => a.VehiclePrefix));
+        Assert.True(result.Arrivals[0].EtaSeconds > result.Arrivals[1].EtaSeconds);
+        Assert.True(result.Arrivals[0].ExpectedAt < result.Arrivals[1].ExpectedAt);
     }
 
     [Fact]

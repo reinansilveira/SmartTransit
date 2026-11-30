@@ -7,6 +7,11 @@ namespace SmartTransit.Infrastructure.Persistence.Repositories;
 
 internal sealed class LineRepository(SmartTransitDbContext db) : ILineRepository
 {
+    public async Task<IReadOnlyList<LineRouteKey>> GetRouteKeysAsync(CancellationToken ct = default) =>
+        await db.Lines.AsNoTracking().IgnoreAutoIncludes()
+            .Select(l => new LineRouteKey(l.Id, l.Code, l.GtfsId))
+            .ToListAsync(ct);
+
     public Task<Line?> GetByIdAsync(long id, CancellationToken ct = default) =>
         db.Lines.FirstOrDefaultAsync(l => l.Id == id, ct);
 

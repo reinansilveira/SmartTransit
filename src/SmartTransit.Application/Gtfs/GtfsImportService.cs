@@ -15,10 +15,6 @@ public sealed record GtfsImportResult(
     int SkippedRows,
     TimeSpan Duration);
 
-/// <summary>
-/// Importa (ou reimporta) um feed GTFS. É idempotente: paradas e linhas são casadas pelo id do GTFS,
-/// então rodar de novo com um feed atualizado só altera o que mudou.
-/// </summary>
 public sealed class GtfsImportService(
     IStopRepository stops,
     ILineRepository lines,
@@ -83,7 +79,7 @@ public sealed class GtfsImportService(
                         var stopIds = route.StopIds
                             .Where(stopIdByGtfs.ContainsKey)
                             .Select(id => stopIdByGtfs[id].Id)
-                            .Distinct() // rotas circulares repetem a primeira parada no final
+                            .Distinct()
                             .ToList();
 
                         if (existing.TryGetValue(route.Id, out var line))

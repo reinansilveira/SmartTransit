@@ -69,6 +69,9 @@ internal sealed class FakeLineRepository : ILineRepository
     private long _nextId = 1;
     public List<Line> Items { get; } = [];
 
+    public Task<IReadOnlyList<LineRouteKey>> GetRouteKeysAsync(CancellationToken ct = default) =>
+        Task.FromResult<IReadOnlyList<LineRouteKey>>(Items.Select(l => new LineRouteKey(l.Id, l.Code, l.GtfsId)).ToList());
+
     public Task<Line?> GetByIdAsync(long id, CancellationToken ct = default) => Task.FromResult(Items.FirstOrDefault(l => l.Id == id));
 
     public Task<IReadOnlyList<Line>> GetByStopIdAsync(long stopId, CancellationToken ct = default) =>
@@ -101,6 +104,9 @@ internal sealed class FakeVehicleRepository : IVehicleRepository
     public Task<IReadOnlyList<Vehicle>> GetByIdsAsync(IReadOnlyCollection<long> ids, CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<Vehicle>>(Items.Where(v => ids.Contains(v.Id)).ToList());
 
+    public Task<IReadOnlyList<Vehicle>> GetByExternalIdsAsync(IReadOnlyCollection<string> externalIds, CancellationToken ct = default) =>
+        Task.FromResult<IReadOnlyList<Vehicle>>(Items.Where(v => v.ExternalId != null && externalIds.Contains(v.ExternalId)).ToList());
+
     public Task<IReadOnlyList<Vehicle>> GetInServiceAsync(CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<Vehicle>>(Items.Where(v => v.LineId != null).ToList());
 
@@ -109,6 +115,9 @@ internal sealed class FakeVehicleRepository : IVehicleRepository
 
     public Task<bool> PrefixExistsAsync(string prefix, long? exceptId, CancellationToken ct = default) =>
         Task.FromResult(Items.Any(v => v.Prefix == prefix && v.Id != exceptId));
+
+    public Task<IReadOnlySet<string>> GetTakenPrefixesAsync(IReadOnlyCollection<string> prefixes, CancellationToken ct = default) =>
+        Task.FromResult<IReadOnlySet<string>>(Items.Select(v => v.Prefix).Where(prefixes.Contains).ToHashSet());
 
     public void Add(Vehicle vehicle)
     {
@@ -170,6 +179,9 @@ internal sealed class FakePositionHistory : IPositionHistory
 
     public Task<double?> GetAverageSpeedKmhAsync(long lineId, DateTimeOffset since, CancellationToken ct = default) =>
         Task.FromResult(AverageSpeed);
+
+    public Task<int> DeleteOlderThanAsync(DateTimeOffset cutoff, CancellationToken ct = default) =>
+        Task.FromResult(Items.RemoveAll(p => p.RecordedAt < cutoff));
 }
 
 internal sealed class FakeBroadcaster : IPositionBroadcaster
@@ -185,8 +197,10 @@ internal sealed class FakeBroadcaster : IPositionBroadcaster
 
 internal sealed class FakeVehicleDirectory(params VehicleInfo[] vehicles) : IVehicleDirectory
 {
+    public List<long> Invalidated { get; } = [];
+
     public Task<VehicleInfo?> FindAsync(long vehicleId, CancellationToken ct = default) =>
         Task.FromResult(vehicles.FirstOrDefault(v => v.Id == vehicleId));
 
-    public void Invalidate(long vehicleId) { }
+    public void Invalidate(long vehicleId) => Invalidated.Add(vehicleId);
 }

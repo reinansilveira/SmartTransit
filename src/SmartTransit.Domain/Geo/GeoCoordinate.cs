@@ -2,7 +2,6 @@ using SmartTransit.Domain.Common;
 
 namespace SmartTransit.Domain.Geo;
 
-/// <summary>Ponto WGS84 (o mesmo sistema do GPS e do GTFS).</summary>
 public readonly record struct GeoCoordinate
 {
     private const double EarthRadiusMeters = 6_371_008.8;
@@ -21,7 +20,6 @@ public readonly record struct GeoCoordinate
         Longitude = longitude;
     }
 
-    /// <summary>Distância em metros pela fórmula de Haversine.</summary>
     public double DistanceTo(GeoCoordinate other)
     {
         var dLat = ToRadians(other.Latitude - Latitude);

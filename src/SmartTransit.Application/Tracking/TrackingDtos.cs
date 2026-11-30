@@ -3,7 +3,6 @@ using SmartTransit.Domain.Tracking;
 
 namespace SmartTransit.Application.Tracking;
 
-/// <param name="RecordedAt">Horário da leitura no GPS. Sem valor, usa o horário de recebimento.</param>
 public sealed record PositionReportRequest(
     [property: Range(1, long.MaxValue)] long VehicleId,
     [property: Range(-90, 90)] double Latitude,

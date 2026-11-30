@@ -8,11 +8,6 @@ using SmartTransit.Domain.Tracking;
 
 namespace SmartTransit.Infrastructure.Tracking;
 
-/// <summary>
-/// Consome a fila e grava em lotes: fecha o lote quando atinge <see cref="TrackingOptions.BatchSize"/>
-/// ou quando passa <see cref="TrackingOptions.FlushInterval"/> desde a primeira posição.
-/// No desligamento, esvazia a fila antes de sair.
-/// </summary>
 internal sealed class PositionWriterService(
     IPositionQueue queue,
     IServiceScopeFactory scopeFactory,
@@ -23,7 +18,6 @@ internal sealed class PositionWriterService(
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        // O loop não usa o stoppingToken: termina quando a fila é completada em StopAsync e esvaziada.
         var reader = queue.Reader;
         while (await reader.WaitToReadAsync(CancellationToken.None))
         {
@@ -63,11 +57,11 @@ internal sealed class PositionWriterService(
             try
             {
                 if (!await reader.WaitToReadAsync(window.Token))
-                    break; // fila completada
+                    break;
             }
             catch (OperationCanceledException)
             {
-                break; // janela de flush encerrada
+                break;
             }
         }
 

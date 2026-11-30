@@ -9,7 +9,6 @@ using SmartTransit.Domain.Tracking;
 
 namespace SmartTransit.Application.Arrivals;
 
-/// <summary>Previsão de chegada (ETA) dos ônibus em uma parada.</summary>
 public sealed class ArrivalService(
     IStopRepository stops,
     ILineRepository lines,
@@ -50,7 +49,6 @@ public sealed class ArrivalService(
             var averageSpeed = await GetAverageSpeedAsync(line.Id, now, ct);
             foreach (var position in positions)
             {
-                // Sem média da linha, usa a velocidade do próprio veículo se ele estiver andando.
                 var speed = averageSpeed ?? (position.SpeedKmh >= EtaCalculator.MinSpeedKmh ? position.SpeedKmh : null);
                 var eta = EtaCalculator.Estimate(route, position.Location, targetIndex, speed);
                 if (eta is not null)
@@ -58,7 +56,7 @@ public sealed class ArrivalService(
             }
         }
 
-        var selected = candidates.OrderBy(c => c.Eta.TravelTime).Take(Math.Clamp(limit, 1, 50)).ToList();
+        var selected = candidates.OrderBy(c => c.Position.RecordedAt + c.Eta.TravelTime).Take(Math.Clamp(limit, 1, 50)).ToList();
         var prefixes = (await vehicles.GetByIdsAsync(selected.Select(c => c.Position.VehicleId).ToList(), ct))
             .ToDictionary(v => v.Id, v => v.Prefix);
 
@@ -72,7 +70,6 @@ public sealed class ArrivalService(
                 c.Eta.StopsAway,
                 c.Eta.DistanceMeters,
                 (int)c.Eta.TravelTime.TotalSeconds,
-                // A previsão parte do momento da leitura do GPS, não do momento da consulta.
                 Max(c.Position.RecordedAt + c.Eta.TravelTime, now),
                 c.Position.RecordedAt))
             .ToList();

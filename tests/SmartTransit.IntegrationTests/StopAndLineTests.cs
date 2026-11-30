@@ -12,7 +12,6 @@ public class StopAndLineTests(ApiFactory api)
     [Fact]
     public async Task Paradas_proximas_usam_o_PostGIS_e_vem_ordenadas_por_distancia()
     {
-        // Pontos do feed de exemplo (importado na inicialização), perto da Praça Fausto Cardoso.
         var stops = await api.CreateClient().GetFromJsonAsync<List<NearbyStopResponse>>(
             "/api/stops/nearby?lat=-10.9115&lon=-37.0515&radius=600") ?? [];
 

@@ -5,7 +5,6 @@ namespace SmartTransit.UnitTests.Domain;
 
 public class EtaCalculatorTests
 {
-    // Quatro paradas em linha reta no sentido norte, a ~1.112 m uma da outra (0,01° de latitude).
     private static readonly GeoCoordinate[] Route =
     [
         new(0.00, 0), new(0.01, 0), new(0.02, 0), new(0.03, 0),
@@ -16,21 +15,20 @@ public class EtaCalculatorTests
     [Fact]
     public void Calcula_distancia_ate_a_parada_seguindo_o_itinerario()
     {
-        var vehicle = new GeoCoordinate(0.005, 0); // meio do primeiro trecho
+        var vehicle = new GeoCoordinate(0.005, 0);
 
         var eta = EtaCalculator.Estimate(Route, vehicle, targetIndex: 3, averageSpeedKmh: 36);
 
         Assert.NotNull(eta);
         Assert.Equal(2.5 * Segment, eta.DistanceMeters, tolerance: 2);
         Assert.Equal(2, eta.StopsAway);
-        // 36 km/h = 10 m/s
         Assert.Equal(278, eta.TravelTime.TotalSeconds, tolerance: 1);
     }
 
     [Fact]
     public void Projeta_no_itinerario_um_veiculo_um_pouco_fora_da_via()
     {
-        var vehicle = new GeoCoordinate(0.015, 0.001); // ~110 m ao lado do segundo trecho
+        var vehicle = new GeoCoordinate(0.015, 0.001);
 
         var eta = EtaCalculator.Estimate(Route, vehicle, targetIndex: 2, averageSpeedKmh: 36);
 
@@ -50,7 +48,7 @@ public class EtaCalculatorTests
     [Fact]
     public void Sem_previsao_quando_o_veiculo_esta_longe_do_itinerario()
     {
-        var vehicle = new GeoCoordinate(0.01, 0.01); // ~1,1 km de distância lateral
+        var vehicle = new GeoCoordinate(0.01, 0.01);
 
         Assert.Null(EtaCalculator.Estimate(Route, vehicle, targetIndex: 3, averageSpeedKmh: 30));
     }

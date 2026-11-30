@@ -2,7 +2,6 @@ using System.Text;
 
 namespace SmartTransit.Application.Gtfs;
 
-/// <summary>Linha de um arquivo GTFS com acesso às colunas pelo nome do cabeçalho.</summary>
 public sealed class GtfsRow(IReadOnlyDictionary<string, int> columns, IReadOnlyList<string> values)
 {
     public string? this[string column] =>
@@ -11,10 +10,6 @@ public sealed class GtfsRow(IReadOnlyDictionary<string, int> columns, IReadOnlyL
             : null;
 }
 
-/// <summary>
-/// Leitor CSV no padrão RFC 4180 usado pelo GTFS: aspas, vírgulas e quebras de linha dentro de aspas, BOM e CRLF.
-/// Lê em streaming porque o stop_times.txt de uma capital passa de um milhão de linhas.
-/// </summary>
 public static class GtfsCsvReader
 {
     public static IEnumerable<GtfsRow> Read(TextReader reader)
@@ -30,7 +25,7 @@ public static class GtfsCsvReader
         while (ReadRecord(reader) is { } record)
         {
             if (record is [""])
-                continue; // linha em branco
+                continue;
             yield return new GtfsRow(columns, record);
         }
     }

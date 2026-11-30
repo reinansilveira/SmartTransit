@@ -1,9 +1,5 @@
 namespace SmartTransit.Domain.Users;
 
-/// <summary>
-/// Refresh token com rotação: cada uso gera um novo e revoga o anterior.
-/// Só o hash é guardado, então um vazamento do banco não entrega tokens válidos.
-/// </summary>
 public class RefreshToken
 {
     public Guid Id { get; private set; }
@@ -27,7 +23,6 @@ public class RefreshToken
 
     public bool IsActive(DateTimeOffset now) => RevokedAt is null && now < ExpiresAt;
 
-    /// <summary>Um token revogado que já foi substituído e aparece de novo indica roubo.</summary>
     public bool WasRotated => ReplacedById is not null;
 
     public void Revoke(DateTimeOffset now, Guid? replacedById = null)

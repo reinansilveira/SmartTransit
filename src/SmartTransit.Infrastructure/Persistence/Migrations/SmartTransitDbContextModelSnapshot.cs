@@ -250,6 +250,11 @@ namespace SmartTransit.Infrastructure.Persistence.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
+                    b.Property<string>("ExternalId")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("external_id");
+
                     b.Property<long?>("LineId")
                         .HasColumnType("bigint")
                         .HasColumnName("line_id");
@@ -268,6 +273,11 @@ namespace SmartTransit.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_vehicles");
+
+                    b.HasIndex("ExternalId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_vehicles_external_id")
+                        .HasFilter("external_id IS NOT NULL");
 
                     b.HasIndex("LineId")
                         .HasDatabaseName("ix_vehicles_line_id");
@@ -322,6 +332,11 @@ namespace SmartTransit.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_vehicle_positions");
+
+                    b.HasIndex("RecordedAt")
+                        .HasDatabaseName("ix_vehicle_positions_recorded_at");
+
+                    NpgsqlIndexBuilderExtensions.HasMethod(b.HasIndex("RecordedAt"), "brin");
 
                     b.HasIndex("LineId", "RecordedAt")
                         .HasDatabaseName("ix_vehicle_positions_line_id_recorded_at");

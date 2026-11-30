@@ -2,7 +2,6 @@ using System.Diagnostics.Metrics;
 
 namespace SmartTransit.Application.Tracking;
 
-/// <summary>Métricas da ingestão. Veja com: dotnet-counters monitor -n SmartTransit.Api --counters SmartTransit.Tracking</summary>
 public sealed class TrackingMetrics : IDisposable
 {
     public const string MeterName = "SmartTransit.Tracking";

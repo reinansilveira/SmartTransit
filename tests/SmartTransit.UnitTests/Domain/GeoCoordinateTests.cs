@@ -27,7 +27,6 @@ public class GeoCoordinateTests
     [Fact]
     public void Distancia_entre_dois_pontos_de_Aracaju_bate_com_o_PostGIS()
     {
-        // Mesmos pontos do teste de integração de paradas próximas; o PostGIS (elipsoide) dá ~555,9 m.
         var distance = new GeoCoordinate(-10.9115, -37.0515).DistanceTo(new GeoCoordinate(-10.9068, -37.0497));
 
         Assert.InRange(distance, 550, 562);

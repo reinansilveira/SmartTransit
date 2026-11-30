@@ -5,16 +5,10 @@ namespace SmartTransit.Application.Gtfs;
 
 public sealed record GtfsStop(string Id, string? Code, string Name, double Latitude, double Longitude);
 
-/// <param name="StopIds">Itinerário da viagem mais completa do sentido de ida (direction_id = 0).</param>
 public sealed record GtfsRoute(string Id, string Code, string Name, string? Color, IReadOnlyList<string> StopIds);
 
 public sealed record GtfsFeed(IReadOnlyList<GtfsStop> Stops, IReadOnlyList<GtfsRoute> Routes, int SkippedRows);
 
-/// <summary>
-/// Converte stops.txt, routes.txt, trips.txt e stop_times.txt no modelo do SmartTransit.
-/// Uma linha GTFS (route) tem várias viagens (trips); como o domínio guarda um itinerário por linha,
-/// usa a viagem de ida com mais paradas.
-/// </summary>
 public static class GtfsFeedParser
 {
     public static GtfsFeed Parse(GtfsFeedSource source)
@@ -24,7 +18,6 @@ public static class GtfsFeedParser
         var stops = new List<GtfsStop>();
         foreach (var row in ReadRequired(source, "stops.txt"))
         {
-            // location_type 0 (ou vazio) = ponto de embarque. Estações, entradas etc. ficam de fora.
             if (row["location_type"] is { } type && type != "0")
                 continue;
 
@@ -41,7 +34,6 @@ public static class GtfsFeedParser
 
         var routeRows = ReadRequired(source, "routes.txt").ToList();
 
-        // trip_id -> (route_id, sentido)
         var trips = new Dictionary<string, (string RouteId, string Direction)>();
         foreach (var row in ReadRequired(source, "trips.txt"))
         {
@@ -49,33 +41,44 @@ public static class GtfsFeedParser
                 trips[tripId] = (routeId, row["direction_id"] ?? "0");
         }
 
-        var tripStops = new Dictionary<string, List<(int Sequence, string StopId)>>();
+        var stopCountByTrip = new Dictionary<string, int>(StringComparer.Ordinal);
         foreach (var row in ReadRequired(source, "stop_times.txt"))
         {
-            if (row["trip_id"] is not { } tripId || row["stop_id"] is not { } stopId ||
-                !int.TryParse(row["stop_sequence"], CultureInfo.InvariantCulture, out var sequence))
+            if (row["trip_id"] is not { } tripId || row["stop_id"] is null ||
+                !int.TryParse(row["stop_sequence"], CultureInfo.InvariantCulture, out _))
             {
                 skipped++;
                 continue;
             }
 
-            if (!tripStops.TryGetValue(tripId, out var list))
-                tripStops[tripId] = list = [];
-            list.Add((sequence, stopId));
+            stopCountByTrip[tripId] = stopCountByTrip.GetValueOrDefault(tripId) + 1;
         }
 
-        var patternByRoute = tripStops
+        var patternTripByRoute = stopCountByTrip
             .Where(t => trips.ContainsKey(t.Key))
             .GroupBy(t => trips[t.Key].RouteId)
             .ToDictionary(
                 g => g.Key,
                 g => g.OrderBy(t => trips[t.Key].Direction == "0" ? 0 : 1)
-                      .ThenByDescending(t => t.Value.Count)
+                      .ThenByDescending(t => t.Value)
                       .ThenBy(t => t.Key, StringComparer.Ordinal)
-                      .First().Value
-                      .OrderBy(s => s.Sequence)
-                      .Select(s => s.StopId)
-                      .ToList());
+                      .First().Key);
+
+        var patternTrips = patternTripByRoute.Values.ToHashSet(StringComparer.Ordinal);
+        var patternStops = patternTrips.ToDictionary(t => t, _ => new List<(int Sequence, string StopId)>(), StringComparer.Ordinal);
+        foreach (var row in ReadRequired(source, "stop_times.txt"))
+        {
+            if (row["trip_id"] is { } tripId && patternStops.TryGetValue(tripId, out var list) &&
+                row["stop_id"] is { } stopId &&
+                int.TryParse(row["stop_sequence"], CultureInfo.InvariantCulture, out var sequence))
+            {
+                list.Add((sequence, stopId));
+            }
+        }
+
+        var patternByRoute = patternTripByRoute.ToDictionary(
+            r => r.Key,
+            r => patternStops[r.Value].OrderBy(s => s.Sequence).Select(s => s.StopId).ToList());
 
         var routes = new List<GtfsRoute>();
         foreach (var row in routeRows)

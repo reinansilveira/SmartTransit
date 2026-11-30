@@ -1,8 +1,6 @@
-# Build em uma imagem com SDK, execução em uma imagem só com o runtime (menor e sem compilador).
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-# Restaura primeiro, copiando só os .csproj, para aproveitar o cache de camadas.
 COPY global.json Directory.Build.props Directory.Packages.props .editorconfig ./
 COPY src/SmartTransit.Domain/SmartTransit.Domain.csproj src/SmartTransit.Domain/
 COPY src/SmartTransit.Application/SmartTransit.Application.csproj src/SmartTransit.Application/

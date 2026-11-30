@@ -36,7 +36,6 @@ internal sealed class StopRepository(SmartTransitDbContext db) : IStopRepository
     {
         var point = new Point(center.Longitude, center.Latitude) { SRID = 4326 };
 
-        // ST_DWithin em geography usa o índice GiST e mede em metros sobre o elipsoide.
         var rows = await db.Stops.AsNoTracking()
             .Where(s => EF.Property<Point>(s, StopConfiguration.LocationProperty).IsWithinDistance(point, radiusMeters))
             .Select(s => new { Stop = s, Distance = EF.Property<Point>(s, StopConfiguration.LocationProperty).Distance(point) })

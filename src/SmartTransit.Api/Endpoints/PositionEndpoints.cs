@@ -28,7 +28,6 @@ internal static class PositionEndpoints
                 {
                     if (result.Accepted == 0)
                         throw new IngestionOverloadedException();
-                    // Aceite parcial: o cliente reenvia só os itens recusados, depois do intervalo.
                     http.Response.Headers.RetryAfter = "1";
                 }
                 return TypedResults.Accepted((string?)null, result);

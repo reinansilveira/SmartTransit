@@ -12,7 +12,6 @@ internal sealed class PositionHistory(SmartTransitDbContext db) : IPositionHisto
 {
     private const double MovingSpeedKmh = 3;
 
-    /// <summary>COPY binário: ordens de grandeza mais rápido que INSERT para milhares de linhas.</summary>
     public async Task AppendAsync(IReadOnlyCollection<VehiclePosition> positions, CancellationToken ct = default)
     {
         if (positions.Count == 0)
@@ -70,6 +69,9 @@ internal sealed class PositionHistory(SmartTransitDbContext db) : IPositionHisto
         db.Positions.AsNoTracking()
             .Where(p => p.LineId == lineId && p.RecordedAt >= since && p.SpeedKmh >= MovingSpeedKmh)
             .AverageAsync(p => (double?)p.SpeedKmh, ct);
+
+    public Task<int> DeleteOlderThanAsync(DateTimeOffset cutoff, CancellationToken ct = default) =>
+        db.Positions.Where(p => p.RecordedAt < cutoff).ExecuteDeleteAsync(ct);
 
     private static Task WriteNullableAsync<T>(NpgsqlBinaryImporter writer, T? value, NpgsqlDbType type,
         CancellationToken ct) where T : struct =>

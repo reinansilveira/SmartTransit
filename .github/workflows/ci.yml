@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
 
 jobs:
@@ -24,7 +24,6 @@ jobs:
       - name: Testes unitários
         run: dotnet test tests/SmartTransit.UnitTests --no-build -c Release --logger "trx" --collect:"XPlat Code Coverage"
 
-      # Sobe PostGIS e Redis reais com Testcontainers (o runner já tem Docker).
       - name: Testes de integração
         run: dotnet test tests/SmartTransit.IntegrationTests --no-build -c Release --logger "trx"
 

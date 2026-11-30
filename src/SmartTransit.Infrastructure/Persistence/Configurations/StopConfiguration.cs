@@ -7,7 +7,6 @@ namespace SmartTransit.Infrastructure.Persistence.Configurations;
 
 internal sealed class StopConfiguration : IEntityTypeConfiguration<Stop>
 {
-    /// <summary>Coluna geography calculada pelo banco a partir de latitude/longitude, só para consultas espaciais.</summary>
     public const string LocationProperty = "Geog";
 
     public void Configure(EntityTypeBuilder<Stop> builder)

@@ -4,22 +4,15 @@ namespace SmartTransit.Domain.Tracking;
 
 public sealed record EtaEstimate(double DistanceMeters, TimeSpan TravelTime, int StopsAway);
 
-/// <summary>
-/// Estima a chegada de um veículo a uma parada do itinerário.
-/// O trajeto é aproximado por segmentos retos entre paradas consecutivas.
-/// </summary>
 public static class EtaCalculator
 {
     public const double DefaultSpeedKmh = 20;
     public const double MinSpeedKmh = 5;
 
-    /// <summary>Acima disso o veículo é considerado fora do itinerário e não há previsão.</summary>
     public const double MaxOffRouteMeters = 400;
 
-    /// <summary>Raio em que o veículo é considerado parado na própria parada.</summary>
     public const double AtStopMeters = 30;
 
-    /// <returns>Nulo quando o veículo já passou da parada ou está longe do itinerário.</returns>
     public static EtaEstimate? Estimate(IReadOnlyList<GeoCoordinate> route, GeoCoordinate vehicle, int targetIndex,
         double? averageSpeedKmh)
     {
@@ -36,7 +29,6 @@ public static class EtaCalculator
         if (offRoute > MaxOffRouteMeters)
             return null;
 
-        // O veículo está entre route[segment] e route[segment + 1]; no fim do segmento já conta como na parada seguinte.
         var nextIndex = fraction >= 0.999 ? segment + 2 : segment + 1;
         if (targetIndex < nextIndex)
             return null;
@@ -56,7 +48,6 @@ public static class EtaCalculator
         return new EtaEstimate(Math.Round(distanceMeters, 1), TimeSpan.FromSeconds(Math.Round(seconds)), stopsAway);
     }
 
-    /// <summary>Acha o segmento mais próximo do veículo e a fração (0..1) percorrida nele.</summary>
     private static (int Segment, double Fraction, double DistanceMeters) ProjectOnRoute(
         IReadOnlyList<GeoCoordinate> route, GeoCoordinate point)
     {
@@ -65,14 +56,12 @@ public static class EtaCalculator
         {
             var t = ProjectionFraction(route[i], route[i + 1], point);
             var distance = Interpolate(route[i], route[i + 1], t).DistanceTo(point);
-            // "<" mantém o primeiro segmento em empates, o que favorece o início da viagem em rotas circulares.
             if (distance < best.DistanceMeters - 0.01)
                 best = (i, t, distance);
         }
         return best;
     }
 
-    // Projeção equiretangular local: precisa o bastante para distâncias entre paradas (centenas de metros).
     private static double ProjectionFraction(GeoCoordinate a, GeoCoordinate b, GeoCoordinate p)
     {
         var cosLat = Math.Cos(GeoCoordinate.ToRadians(a.Latitude));
