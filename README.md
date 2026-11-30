@@ -1,0 +1,171 @@
+# SmartTransit
+
+[![CI](https://github.com/reinansilveira/SmartTransit/actions/workflows/ci.yml/badge.svg)](https://github.com/reinansilveira/SmartTransit/actions/workflows/ci.yml)
+![.NET 10](https://img.shields.io/badge/.NET-10_LTS-512BD4)
+![PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS-336791)
+![Redis](https://img.shields.io/badge/Redis-7-DC382D)
+
+API de rastreamento de ônibus em tempo real: recebe as posições de GPS da frota, mostra os veículos se movendo no mapa, encontra as paradas próximas e calcula a previsão de chegada (ETA) em cada parada. Linhas e paradas podem ser importadas de qualquer feed **GTFS**, o formato aberto que as agências de transporte publicam.
+
+![Mapa ao vivo com os ônibus do feed de exemplo de Aracaju e a previsão de chegada na parada selecionada](docs/mapa-ao-vivo.jpg)
+
+## Destaques
+
+| | O que faz | Como |
+|---|---|---|
+| **Tempo real** | Posições chegam ao mapa poucos milissegundos depois de o lote fechar (no máximo 250 ms) | SignalR com grupos por linha; backplane Redis para várias instâncias |
+| **Alto volume de escrita** | ~12 mil req/s de posições individuais, ~40 mil posições/s em lote ([medido](#teste-de-carga)) | A requisição só valida e enfileira (`Channel`); um `BackgroundService` grava em lote com `COPY` binário do PostgreSQL |
+| **Consultas geográficas** | "Quais paradas ficam a 500 m de mim?" | Coluna `geography` calculada no PostGIS + índice GiST + `ST_DWithin` |
+| **Última posição em cache** | Posição atual e "ônibus perto de mim" sem tocar no banco | Redis: hash + `GEOSEARCH`, atualizados por um script Lua atômico que descarta leituras fora de ordem |
+| **Previsão de chegada** | Minutos até o ônibus chegar e quantas paradas faltam | Projeção do veículo no itinerário + velocidade média da linha nos últimos 15 min |
+| **GTFS** | Importa paradas, linhas e itinerários de um `.zip` | Leitor CSV em streaming; reimportar atualiza pelo id do GTFS, sem duplicar |
+| **Segurança** | Papéis Admin, Tracker (equipamento) e Passageiro | JWT + refresh token com rotação e detecção de reuso; senhas com BCrypt; rate limiting |
+
+## Arquitetura
+
+Clean Architecture em quatro projetos. As regras de negócio ficam nas entidades do domínio, que não conhecem banco nem HTTP.
+
+```
+src/
+  SmartTransit.Domain          Entidades e regras: Line, Stop, Vehicle, VehiclePosition, EtaCalculator
+  SmartTransit.Application     Casos de uso, DTOs, portas (interfaces), fila de ingestão, importador GTFS
+  SmartTransit.Infrastructure  EF Core + PostGIS, Redis, COPY binário, JWT, BCrypt, gravador em lote
+  SmartTransit.Api             Minimal APIs, SignalR, OpenAPI, health checks, simulador de frota, mapa
+tests/
+  SmartTransit.UnitTests         Domínio e casos de uso com fakes
+  SmartTransit.IntegrationTests  API real contra PostGIS e Redis em containers (Testcontainers)
+loadtest/                       Script k6
+samples/gtfs/aracaju-exemplo/   Feed GTFS de exemplo usado no seed e nos testes
+```
+
+### Caminho de uma posição de GPS
+
+```mermaid
+flowchart LR
+    GPS[Equipamento no ônibus] -- "POST /api/positions" --> API
+    API -- valida e enfileira<br/>responde 202 --> Q[(Channel<br/>fila em memória)]
+    Q --> W[PositionWriterService<br/>lotes de até 1000 ou 250 ms]
+    W -- "script Lua<br/>só se for mais nova" --> R[(Redis<br/>última posição + índice geo)]
+    W -- COPY binário --> P[(PostgreSQL<br/>histórico)]
+    W -- só as aceitas --> H[SignalR Hub]
+    H -- "grupo line:{id}" --> M[Mapa / app]
+```
+
+Decisões e por quê:
+
+- **A requisição não espera o banco.** Validar, consultar o veículo (em cache) e enfileirar leva menos de 1 ms. Se a fila enche, a API responde `503` com `Retry-After` em vez de travar: é o backpressure para o equipamento reenviar depois.
+- **COPY binário em vez de INSERT.** Para milhares de linhas por segundo, `COPY` é ordens de grandeza mais rápido que `SaveChanges`. O histórico é uma tabela append-only, sem FK para `vehicles`, para não pagar uma checagem por linha.
+- **Redis para o "agora", PostgreSQL para o histórico.** A posição atual é lida o tempo todo e só importa a mais recente; o histórico é escrito o tempo todo e lido raramente.
+- **Leituras fora de ordem.** GPS em rede móvel reenvia pacotes atrasados. O script Lua compara o horário da leitura com o guardado e ignora a mais velha, de forma atômica. O histórico guarda todas.
+- **Domínio sem dependência de PostGIS.** `Stop` guarda latitude e longitude; a coluna `geography` é calculada pelo banco (`GENERATED ALWAYS AS ... STORED`) e só a infraestrutura a conhece.
+- **Sem AutoMapper.** Mapeamento explícito nos DTOs: mais fácil de ler, de achar no "Find usages" e sem surpresa em tempo de execução.
+
+### Previsão de chegada
+
+O itinerário da linha é tratado como uma sequência de segmentos retos entre paradas. O veículo é projetado no segmento mais próximo (se estiver a mais de 400 m do trajeto, não há previsão). A distância restante é o resto do segmento atual mais os segmentos até a parada pedida, e o tempo usa a velocidade média dos ônibus da linha nos últimos 15 minutos. Sem histórico recente, vale a velocidade do próprio veículo e, por último, 20 km/h.
+
+Limitação conhecida: o trajeto entre paradas é aproximado por uma reta. Usar o `shapes.txt` do GTFS (o desenho real da rua) é o próximo passo natural.
+
+## Como rodar
+
+Pré-requisitos: Docker. Para rodar fora do container, também o [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
+### Tudo em containers
+
+```bash
+docker compose --profile app up --build
+```
+
+Abra http://localhost:8080 para ver o mapa. Na primeira execução a API aplica as migrations, importa o feed de exemplo, cria 3 ônibus por linha e liga o simulador, que move os ônibus pelo itinerário.
+
+### API local, banco e Redis em containers
+
+```bash
+docker compose up -d
+```
+
+```bash
+dotnet run --project src/SmartTransit.Api
+```
+
+A API sobe em http://localhost:5094. As portas do PostgreSQL (5433) e do Redis (6380) podem ser trocadas com as variáveis `POSTGRES_PORT` e `REDIS_PORT`.
+
+| Endereço | O que é |
+|---|---|
+| `/` | Mapa ao vivo |
+| `/docs` | Documentação interativa (Scalar, a partir do OpenAPI) |
+| `/openapi/v1.json` | Especificação OpenAPI |
+| `/health/ready` | Saúde do PostgreSQL e do Redis |
+
+Para criar uma migration nova: `dotnet tool restore` e depois `dotnet ef migrations add Nome -p src/SmartTransit.Infrastructure -s src/SmartTransit.Infrastructure -o Persistence/Migrations`.
+
+Usuário administrador de desenvolvimento: `admin@smarttransit.dev` / `Admin@12345` (definido em `appsettings.Development.json`; em produção o seed fica desligado e a chave JWT é obrigatória).
+
+### Importar o GTFS de uma cidade
+
+Várias cidades publicam o próprio feed. Com o `.zip` em mãos:
+
+```bash
+TOKEN=$(curl -s -X POST localhost:5094/api/auth/login -H 'content-type: application/json' \
+  -d '{"email":"admin@smarttransit.dev","password":"Admin@12345"}' | jq -r .accessToken)
+curl -X POST localhost:5094/api/gtfs/import -H "Authorization: Bearer $TOKEN" -F "feed=@gtfs.zip"
+```
+
+Para cada linha, o importador usa a viagem de ida com mais paradas como itinerário. O feed incluído em `samples/` é **fictício**, montado com coordenadas aproximadas de Aracaju-SE só para demonstração.
+
+## Endpoints principais
+
+| Método | Rota | Acesso | Descrição |
+|---|---|---|---|
+| `POST` | `/api/auth/register` · `/login` · `/refresh` · `/logout` | público | Cadastro de passageiro, login e rotação de tokens |
+| `GET` | `/api/stops/nearby?lat=&lon=&radius=` | público | Paradas próximas, ordenadas por distância |
+| `GET` | `/api/stops/{id}/arrivals` | público | Próximos ônibus e ETA |
+| `GET` | `/api/lines/{id}` · `/api/lines/{id}/live` | público | Itinerário em ordem · posição atual da frota da linha |
+| `GET` | `/api/vehicles/nearby?lat=&lon=&radius=` | público | Ônibus perto de um ponto, agora |
+| `POST` | `/api/positions` · `/api/positions/batch` | Tracker, Admin | Ingestão de GPS (202 Accepted) |
+| `GET` | `/api/vehicles/{id}/positions?from=&to=` | Admin | Histórico de posições |
+| `POST/PUT/DELETE` | `/api/stops` · `/api/lines` · `/api/vehicles` | Admin | Cadastros |
+| `POST` | `/api/gtfs/import` | Admin | Importação de feed GTFS |
+| WS | `/hubs/tracking` | público | `SubscribeToLine(id)` / `SubscribeToFleet()` → evento `Positions` |
+
+Erros seguem o padrão Problem Details (RFC 9457): `400` validação, `401`/`403` acesso, `404` não encontrado, `409` conflito (ex.: apagar parada que está em uma linha), `422` regra de negócio, `503` fila de ingestão cheia.
+
+## Testes
+
+```bash
+dotnet test
+```
+
+- **70 testes unitários:** regras do domínio (itinerário, validação de GPS, cálculo de ETA, e-mail), rotação e reuso de refresh token, ingestão e backpressure, processamento em lote, previsão de chegada, leitor CSV e importação GTFS idempotente.
+- **21 testes de integração:** a API inteira contra PostGIS e Redis reais, sem mocks: consulta espacial, posição chegando ao Redis e ao histórico, mensagem recebida por um cliente SignalR, ETA de ponta a ponta, importação de GTFS por upload, autorização por papel e health check.
+
+Os testes de integração precisam do Docker rodando (usam Testcontainers).
+
+## Teste de carga
+
+Script em [`loadtest/positions.js`](loadtest/positions.js), com [k6](https://k6.io). Cada execução cria 500 veículos, sobe a taxa durante 20 s e a mantém no pico por 40 s.
+
+```bash
+docker run --rm -i --network host -e MODE=single -e PEAK_RPS=12000 grafana/k6 run - < loadtest/positions.js
+```
+
+```bash
+docker run --rm -i --network host -e MODE=batch -e PEAK_RPS=400 -e BATCH=100 grafana/k6 run - < loadtest/positions.js
+```
+
+Resultados em um notebook (AMD Ryzen 7 5700U, 8 núcleos/16 threads, 14 GB), com **API em Release, PostgreSQL, Redis e o próprio k6 na mesma máquina**:
+
+| Cenário | Pico | Posições aceitas | Latência p95 | Erros | Gravadas no histórico |
+|---|---|---|---|---|---|
+| 1 posição por requisição | 12.000 req/s | 611.940 | 1,9 ms | 0% | 100% |
+| Lotes de 100 | 40.000 posições/s | 2.039.900 | 1,8 ms | 0% | 100% |
+| Lotes de 100, acima do limite | 70.000 posições/s | 2.734.500 (média de ~44.500/s) | 1,8 ms | 23% das requisições com 503 | 100% das aceitas |
+
+O limite de escrita ficou em torno de **45 mil posições por segundo**. Para comparação, uma frota de 10 mil ônibus enviando uma posição a cada 15 s gera cerca de 670 posições por segundo. Acima do limite, a API recusa com `503` + `Retry-After` e nada que foi aceito se perde.
+
+## Próximos passos
+
+- Usar `shapes.txt` do GTFS para medir a distância pelo traçado real da rua.
+- Particionar `vehicle_positions` por dia (ou usar TimescaleDB) e expirar o histórico antigo.
+- Exportar as métricas de ingestão (`SmartTransit.Tracking`) via OpenTelemetry.
+- Trocar a fila em memória por um broker (RabbitMQ/Kafka) quando houver mais de uma instância recebendo posições, para não perder o que está na fila se uma instância cair.
