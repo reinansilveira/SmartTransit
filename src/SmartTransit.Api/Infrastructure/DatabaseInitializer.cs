@@ -18,6 +18,8 @@ public sealed class SeedOptions
 
     public string? GtfsDirectory { get; set; }
 
+    public Uri? GtfsUrl { get; set; }
+
     public int VehiclesPerLine { get; set; }
 }
 
@@ -52,6 +54,9 @@ internal static class DatabaseInitializer
             await services.GetRequiredService<GtfsImportService>().ImportAsync(source);
         }
 
+        if (options.GtfsUrl is not null && !await db.Stops.AnyAsync())
+            await ImportFromUrlAsync(options.GtfsUrl, services, logger);
+
         if (options.VehiclesPerLine > 0 && !await db.Vehicles.AnyAsync())
         {
             foreach (var line in await db.Lines.AsNoTracking().ToListAsync())
@@ -61,6 +66,27 @@ internal static class DatabaseInitializer
             }
             await services.GetRequiredService<IUnitOfWork>().SaveChangesAsync();
             logger.LogInformation("Frota de demonstração criada");
+        }
+    }
+
+    private static async Task ImportFromUrlAsync(Uri url, IServiceProvider services, ILogger logger)
+    {
+        logger.LogInformation("Baixando o feed GTFS de {Url}", url.GetLeftPart(UriPartial.Path));
+        var file = Path.GetTempFileName();
+        try
+        {
+            using (var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) })
+            await using (var download = await http.GetStreamAsync(url))
+            await using (var target = File.Create(file))
+                await download.CopyToAsync(target);
+
+            await using var zip = File.OpenRead(file);
+            using var source = GtfsFeedSource.FromZip(zip);
+            await services.GetRequiredService<GtfsImportService>().ImportAsync(source);
+        }
+        finally
+        {
+            File.Delete(file);
         }
     }
 }

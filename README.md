@@ -7,12 +7,15 @@
 
 API de rastreamento de ônibus em tempo real: recebe as posições de GPS da frota, mostra os veículos se movendo no mapa, encontra as paradas próximas e calcula a previsão de chegada (ETA) em cada parada. Linhas e paradas podem ser importadas de qualquer feed **GTFS**, o formato aberto que as agências de transporte publicam.
 
+No modo [Belo Horizonte ao vivo](#belo-horizonte-ao-vivo-gtfs-realtime), a API acompanha os **~1.700 ônibus reais da cidade** a partir do feed GTFS-Realtime oficial da prefeitura.
+
 ![Mapa ao vivo de Aracaju com as paradas reais do OpenStreetMap, as linhas de exemplo e a previsão de chegada na parada selecionada](docs/mapa-ao-vivo.jpg)
 
 ## Destaques
 
 | | O que faz | Como |
 |---|---|---|
+| **Ônibus reais** | ~1.700 ônibus de Belo Horizonte no mapa e na previsão de chegada | Leitura do feed GTFS-Realtime (protobuf) a cada 30 s, cadastro automático dos veículos e ligação com as linhas do GTFS |
 | **Tempo real** | Posições chegam ao mapa poucos milissegundos depois de o lote fechar (no máximo 250 ms) | SignalR com grupos por linha; backplane Redis para várias instâncias |
 | **Alto volume de escrita** | ~12 mil req/s de posições individuais, ~40 mil posições/s em lote ([medido](#teste-de-carga)) | A requisição só valida e enfileira (`Channel`); um `BackgroundService` grava em lote com `COPY` binário do PostgreSQL |
 | **Consultas geográficas** | "Quais paradas ficam a 500 m de mim?" | Coluna `geography` calculada no PostGIS + índice GiST + `ST_DWithin` |
@@ -128,7 +131,7 @@ O feed é gerado pelo script [`tools/osm-gtfs/gerar_feed_aracaju.py`](tools/osm-
 
 ### Belo Horizonte (volume)
 
-Para provar o importador com um feed oficial e grande, foi usado o GTFS da PBH/BHTrans (`GTFSBHTRANS.zip`, 53,7 MB, publicado em [dados.pbh.gov.br](https://dados.pbh.gov.br/dataset/gtfs) sob CC-BY). O arquivo não está no repositório: baixe pelo portal e importe com o comando acima.
+Para provar o importador com um feed oficial e grande, foi usado o GTFS da PBH/BHTrans (`GTFSBHTRANS.zip`, 53,7 MB, publicado em [dados.pbh.gov.br](https://dados.pbh.gov.br/dataset/gtfs) sob CC-BY). O arquivo não está no repositório: o modo BH ao vivo baixa sozinho, ou você pode baixar pelo portal e importar com o comando acima.
 
 | Conteúdo do feed | |
 |---|---|
@@ -147,6 +150,39 @@ Resultado: 9.877 paradas (as estações agrupadoras ficam de fora) e 326 linhas,
 
 A primeira versão guardava os 6,7 milhões de horários para depois escolher a viagem de cada linha. A atual lê o arquivo duas vezes: na primeira só conta quantas paradas cada viagem tem e escolhe a viagem representativa; na segunda guarda apenas as paradas dessas 326 viagens. Fica um pouco mais lenta, mas cabe numa hospedagem com 512 MB de RAM.
 
+## Belo Horizonte ao vivo (GTFS-Realtime)
+
+![Ônibus reais de Belo Horizonte: linha 5401 selecionada e previsão de chegada na Av. Presidente Antônio Carlos](docs/bh-ao-vivo.jpg)
+
+A PBH publica as posições da frota no padrão GTFS-Realtime ([dados.pbh.gov.br/dataset/gtfs-rt](https://dados.pbh.gov.br/dataset/gtfs-rt), CC-BY). Nesse modo:
+
+1. Na primeira execução, a API baixa o GTFS estático de BH e importa as 9,9 mil paradas e 326 linhas.
+2. A cada 30 s, um `BackgroundService` lê o feed de posições (protobuf, decodificado com o `.proto` oficial e `Google.Protobuf`).
+3. Cada ônibus é cadastrado automaticamente pelo id do feed e ligado à linha pelo número (o feed de BH usa o número da linha, e não o `route_id`).
+4. Leituras que não mudaram desde a consulta anterior são descartadas, para não duplicar o histórico.
+5. As posições entram na **mesma fila** da ingestão por HTTP: Redis, SignalR, histórico e ETA funcionam sem nenhuma mudança.
+6. O histórico é limpo automaticamente (24 h nesse modo; 7 dias por padrão).
+
+Medido em 30/11/2026: **1.745 ônibus** na primeira leitura, todos ligados a uma linha e nenhum recusado. Nas leituras seguintes, ~1.400 posições novas a cada 30 s.
+
+O mapa mostra a cidade inteira; buscar uma linha desenha o itinerário e destaca os ônibus dela. Clicar em qualquer ponto do mapa lista as paradas a até 400 m, e clicar numa parada mostra os próximos ônibus.
+
+**Defasagem:** o próprio feed chega com as leituras de GPS 1 a 2 minutos atrasadas. Depois que a API recebe a posição, ela chega ao navegador em menos de 250 ms.
+
+Para rodar, copie a URL "Posição de veículos" da página do dataset (ela inclui uma `accesskey` pública) e:
+
+```bash
+cp .env.example .env
+```
+
+Cole a URL em `BH_GTFS_RT_URL` no `.env` e suba o perfil `bh`:
+
+```bash
+docker compose --profile bh up --build
+```
+
+O mapa de BH abre em http://localhost:8081. Para rodar fora do container, exporte `GtfsRealtime__VehiclePositionsUrl` com a mesma URL e use `dotnet run --project src/SmartTransit.Api --launch-profile bh` (porta 5096). BH usa um banco e um database do Redis separados do Aracaju.
+
 ## Endpoints principais
 
 | Método | Rota | Acesso | Descrição |
@@ -156,6 +192,7 @@ A primeira versão guardava os 6,7 milhões de horários para depois escolher a 
 | `GET` | `/api/stops/{id}/arrivals` | público | Próximos ônibus e ETA |
 | `GET` | `/api/lines/{id}` · `/api/lines/{id}/live` | público | Itinerário em ordem · posição atual da frota da linha |
 | `GET` | `/api/vehicles/nearby?lat=&lon=&radius=` | público | Ônibus perto de um ponto, agora |
+| `GET` | `/api/vehicles/live` | público | Última posição de toda a frota com sinal recente |
 | `POST` | `/api/positions` · `/api/positions/batch` | Tracker, Admin | Ingestão de GPS (202 Accepted) |
 | `GET` | `/api/vehicles/{id}/positions?from=&to=` | Admin | Histórico de posições |
 | `POST/PUT/DELETE` | `/api/stops` · `/api/lines` · `/api/vehicles` | Admin | Cadastros |
@@ -170,8 +207,8 @@ Erros seguem o padrão Problem Details (RFC 9457): `400` validação, `401`/`403
 dotnet test
 ```
 
-- **71 testes unitários:** regras do domínio (itinerário, validação de GPS, cálculo de ETA, e-mail), rotação e reuso de refresh token, ingestão e backpressure, processamento em lote, previsão de chegada, leitor CSV, importação GTFS idempotente e consistência do feed de Aracaju.
-- **21 testes de integração:** a API inteira contra PostGIS e Redis reais, sem mocks: consulta espacial, posição chegando ao Redis e ao histórico, mensagem recebida por um cliente SignalR, ETA de ponta a ponta, importação de GTFS por upload, autorização por papel e health check.
+- **78 testes unitários:** regras do domínio (itinerário, validação de GPS, cálculo de ETA, e-mail), rotação e reuso de refresh token, ingestão e backpressure, processamento em lote, previsão de chegada, leitor CSV, importação GTFS idempotente, feed de Aracaju, decodificação do GTFS-Realtime e ingestão do tempo real (cadastro automático, troca de linha, leituras repetidas).
+- **23 testes de integração:** a API inteira contra PostGIS e Redis reais, sem mocks: consulta espacial, posição chegando ao Redis e ao histórico, mensagem recebida por um cliente SignalR, ETA de ponta a ponta, importação de GTFS por upload, ônibus do GTFS-Realtime aparecendo ao vivo, limpeza do histórico, autorização por papel e health check.
 
 Os testes de integração precisam do Docker rodando (usam Testcontainers).
 
@@ -201,12 +238,14 @@ O limite de escrita ficou em torno de **45 mil posições por segundo**. Para co
 
 - Usar `shapes.txt` do GTFS para medir a distância pelo traçado real da rua.
 - Separar os dados por feed para ter várias cidades no mesmo banco.
-- Particionar `vehicle_positions` por dia (ou usar TimescaleDB) e expirar o histórico antigo.
+- Particionar `vehicle_positions` por dia (ou usar TimescaleDB) para a limpeza virar um `DROP PARTITION` em vez de `DELETE`.
+- Interpolar o movimento no mapa entre duas leituras do GTFS-Realtime.
 - Exportar as métricas de ingestão (`SmartTransit.Tracking`) via OpenTelemetry.
 - Trocar a fila em memória por um broker (RabbitMQ/Kafka) quando houver mais de uma instância recebendo posições, para não perder o que está na fila se uma instância cair.
 
 ## Créditos dos dados
 
 - Paradas de Aracaju: © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright), licença [ODbL](https://opendatacommons.org/licenses/odbl/).
-- GTFS de Belo Horizonte: Prefeitura de Belo Horizonte / BHTrans, [dados.pbh.gov.br](https://dados.pbh.gov.br/dataset/gtfs), licença CC-BY.
+- GTFS e GTFS-Realtime de Belo Horizonte: Prefeitura de Belo Horizonte / BHTrans, [dados.pbh.gov.br](https://dados.pbh.gov.br/dataset/gtfs), licença CC-BY.
+- `gtfs-realtime.proto`: The GTFS Specifications Authors, licença Apache 2.0.
 - Mapa base: © colaboradores do OpenStreetMap.

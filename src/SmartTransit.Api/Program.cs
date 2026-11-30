@@ -70,7 +70,8 @@ builder.Services.AddRateLimiter(options =>
 var signalR = builder.Services.AddSignalR();
 var redis = configuration.GetConnectionString("Redis");
 if (!string.IsNullOrWhiteSpace(redis))
-    signalR.AddStackExchangeRedis(redis, o => o.Configuration.ChannelPrefix = StackExchange.Redis.RedisChannel.Literal("st"));
+    signalR.AddStackExchangeRedis(redis, o => o.Configuration.ChannelPrefix =
+        StackExchange.Redis.RedisChannel.Literal(configuration.GetValue("SignalR:ChannelPrefix", "st")!));
 builder.Services.AddSingleton<IPositionBroadcaster, SignalRPositionBroadcaster>();
 
 builder.Services.AddOptions<SimulatorOptions>().Bind(configuration.GetSection(SimulatorOptions.Section));

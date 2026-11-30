@@ -20,6 +20,9 @@ internal static class VehicleEndpoints
                 service.GetNearbyAsync(lat, lon, radius ?? 1000, limit ?? 20, ct))
             .WithSummary("Veículos a até 'radius' metros agora (padrão 1000)");
 
+        vehicles.MapGet("/live", (TrackingService service, CancellationToken ct) => service.GetLiveAllAsync(ct))
+            .WithSummary("Última posição de todos os veículos com sinal recente");
+
         vehicles.MapGet("/{id:long}", (long id, VehicleService service, CancellationToken ct) => service.GetAsync(id, ct))
             .WithSummary("Detalhe de um veículo")
             .ProducesProblem(StatusCodes.Status404NotFound);

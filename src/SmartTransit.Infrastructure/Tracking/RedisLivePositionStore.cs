@@ -67,6 +67,12 @@ internal sealed class RedisLivePositionStore(IConnectionMultiplexer redis) : ILi
     public async Task<VehiclePosition?> GetAsync(long vehicleId, CancellationToken ct = default) =>
         LivePositionSnapshot.Deserialize(await Db.HashGetAsync(LastKey, vehicleId));
 
+    public async Task<IReadOnlyList<VehiclePosition>> GetAllAsync(CancellationToken ct = default)
+    {
+        var entries = await Db.HashGetAllAsync(LastKey);
+        return entries.Select(e => LivePositionSnapshot.Deserialize(e.Value)).OfType<VehiclePosition>().ToList();
+    }
+
     public async Task<IReadOnlyList<VehiclePosition>> GetByLineAsync(long lineId, CancellationToken ct = default)
     {
         var ids = await Db.SetMembersAsync(LineKeyPrefix + lineId.ToString(CultureInfo.InvariantCulture));

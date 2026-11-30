@@ -18,6 +18,7 @@ public static class DependencyInjection
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<TrackingMetrics>();
         services.AddSingleton<IPositionQueue, PositionQueue>();
+        services.AddSingleton<RealtimeFeedCheckpoint>();
 
         services.AddScoped<AuthService>();
         services.AddScoped<StopService>();
@@ -26,6 +27,7 @@ public static class DependencyInjection
         services.AddScoped<TrackingService>();
         services.AddScoped<ArrivalService>();
         services.AddScoped<PositionBatchProcessor>();
+        services.AddScoped<RealtimeFeedIngestion>();
         services.AddScoped<GtfsImportService>();
         return services;
     }

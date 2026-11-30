@@ -70,6 +70,9 @@ internal sealed class PositionHistory(SmartTransitDbContext db) : IPositionHisto
             .Where(p => p.LineId == lineId && p.RecordedAt >= since && p.SpeedKmh >= MovingSpeedKmh)
             .AverageAsync(p => (double?)p.SpeedKmh, ct);
 
+    public Task<int> DeleteOlderThanAsync(DateTimeOffset cutoff, CancellationToken ct = default) =>
+        db.Positions.Where(p => p.RecordedAt < cutoff).ExecuteDeleteAsync(ct);
+
     private static Task WriteNullableAsync<T>(NpgsqlBinaryImporter writer, T? value, NpgsqlDbType type,
         CancellationToken ct) where T : struct =>
         value is null ? writer.WriteNullAsync(ct) : writer.WriteAsync(value.Value, type, ct);

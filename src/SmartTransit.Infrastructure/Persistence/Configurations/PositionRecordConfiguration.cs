@@ -15,5 +15,6 @@ internal sealed class PositionRecordConfiguration : IEntityTypeConfiguration<Pos
 
         builder.HasIndex(p => new { p.VehicleId, p.RecordedAt }).IsDescending(false, true);
         builder.HasIndex(p => new { p.LineId, p.RecordedAt });
+        builder.HasIndex(p => p.RecordedAt).HasMethod("brin");
     }
 }

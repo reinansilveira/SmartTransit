@@ -12,6 +12,8 @@ public interface IPositionHistory
         CancellationToken ct = default);
 
     Task<double?> GetAverageSpeedKmhAsync(long lineId, DateTimeOffset since, CancellationToken ct = default);
+
+    Task<int> DeleteOlderThanAsync(DateTimeOffset cutoff, CancellationToken ct = default);
 }
 
 public sealed record VehicleNearby(VehiclePosition Position, double DistanceMeters);
@@ -21,6 +23,7 @@ public interface ILivePositionStore
     Task<IReadOnlyList<VehiclePosition>> UpsertAsync(IReadOnlyCollection<VehiclePosition> positions, CancellationToken ct = default);
 
     Task<VehiclePosition?> GetAsync(long vehicleId, CancellationToken ct = default);
+    Task<IReadOnlyList<VehiclePosition>> GetAllAsync(CancellationToken ct = default);
     Task<IReadOnlyList<VehiclePosition>> GetByLineAsync(long lineId, CancellationToken ct = default);
     Task<IReadOnlyList<VehicleNearby>> GetNearbyAsync(GeoCoordinate center, double radiusMeters, int limit, CancellationToken ct = default);
 }
@@ -39,6 +42,20 @@ public interface IPositionQueue
 }
 
 public sealed record VehicleInfo(long Id, string Prefix, long? LineId);
+
+public sealed record RealtimeVehicleReading(
+    string VehicleId,
+    string? RouteId,
+    double Latitude,
+    double Longitude,
+    double? SpeedKmh,
+    double? Heading,
+    DateTimeOffset RecordedAt);
+
+public interface IRealtimeVehicleFeed
+{
+    Task<IReadOnlyList<RealtimeVehicleReading>> FetchAsync(CancellationToken ct = default);
+}
 
 public interface IVehicleDirectory
 {

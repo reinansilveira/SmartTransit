@@ -13,4 +13,6 @@ public sealed class TrackingOptions
     public TimeSpan LivePositionMaxAge { get; set; } = TimeSpan.FromMinutes(5);
 
     public TimeSpan AverageSpeedWindow { get; set; } = TimeSpan.FromMinutes(15);
+
+    public TimeSpan HistoryRetention { get; set; } = TimeSpan.FromDays(7);
 }

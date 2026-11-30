@@ -30,8 +30,11 @@ public interface IStopRepository
     void Remove(Stop stop);
 }
 
+public sealed record LineRouteKey(long Id, string Code, string? GtfsId);
+
 public interface ILineRepository
 {
+    Task<IReadOnlyList<LineRouteKey>> GetRouteKeysAsync(CancellationToken ct = default);
     Task<Line?> GetByIdAsync(long id, CancellationToken ct = default);
     Task<IReadOnlyList<Line>> GetByStopIdAsync(long stopId, CancellationToken ct = default);
     Task<IReadOnlyList<Line>> GetByGtfsIdsAsync(IReadOnlyCollection<string> gtfsIds, CancellationToken ct = default);
@@ -46,6 +49,7 @@ public interface IVehicleRepository
     Task<Vehicle?> GetByIdAsync(long id, CancellationToken ct = default);
     Task<IReadOnlyList<Vehicle>> GetByIdsAsync(IReadOnlyCollection<long> ids, CancellationToken ct = default);
     Task<IReadOnlyList<Vehicle>> GetInServiceAsync(CancellationToken ct = default);
+    Task<IReadOnlyList<Vehicle>> GetByExternalIdsAsync(IReadOnlyCollection<string> externalIds, CancellationToken ct = default);
     Task<(IReadOnlyList<Vehicle> Items, int Total)> ListAsync(long? lineId, PageRequest page, CancellationToken ct = default);
     Task<bool> PrefixExistsAsync(string prefix, long? exceptId, CancellationToken ct = default);
     void Add(Vehicle vehicle);

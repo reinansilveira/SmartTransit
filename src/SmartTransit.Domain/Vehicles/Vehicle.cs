@@ -12,12 +12,18 @@ public class Vehicle
 
     public long? LineId { get; private set; }
 
+    public string? ExternalId { get; private set; }
+
     private Vehicle() { }
 
-    public Vehicle(string prefix, string model, long? lineId = null)
+    public Vehicle(string prefix, string model, long? lineId = null, string? externalId = null)
     {
         Update(prefix, model, lineId);
+        ExternalId = Guard.Optional(externalId, "Id externo", 64);
     }
+
+    public static Vehicle FromRealtimeFeed(string externalId, long? lineId) =>
+        new(externalId, "Ônibus (GTFS-Realtime)", lineId, externalId);
 
     public void Update(string prefix, string model, long? lineId)
     {
