@@ -207,8 +207,8 @@ Erros seguem o padrão Problem Details (RFC 9457): `400` validação, `401`/`403
 dotnet test
 ```
 
-- **78 testes unitários:** regras do domínio (itinerário, validação de GPS, cálculo de ETA, e-mail), rotação e reuso de refresh token, ingestão e backpressure, processamento em lote, previsão de chegada, leitor CSV, importação GTFS idempotente, feed de Aracaju, decodificação do GTFS-Realtime e ingestão do tempo real (cadastro automático, troca de linha, leituras repetidas).
-- **23 testes de integração:** a API inteira contra PostGIS e Redis reais, sem mocks: consulta espacial, posição chegando ao Redis e ao histórico, mensagem recebida por um cliente SignalR, ETA de ponta a ponta, importação de GTFS por upload, ônibus do GTFS-Realtime aparecendo ao vivo, limpeza do histórico, autorização por papel e health check.
+- **83 testes unitários:** regras do domínio (itinerário, validação de GPS, cálculo de ETA, e-mail), rotação e reuso de refresh token, ingestão e backpressure, processamento em lote, previsão de chegada, leitor CSV, importação GTFS idempotente, feed de Aracaju, decodificação do GTFS-Realtime, ingestão do tempo real (cadastro automático, troca de linha, leituras repetidas, ids longos, prefixo em conflito, GPS sem sinal) e consulta única ao banco para requisições simultâneas do mesmo veículo.
+- **25 testes de integração:** a API inteira contra PostGIS e Redis reais, sem mocks: consulta espacial, posição chegando ao Redis e ao histórico, mensagem recebida por um cliente SignalR, ETA de ponta a ponta, importação de GTFS por upload, ônibus do GTFS-Realtime aparecendo ao vivo, limpeza do histórico, fila cheia (503/`Retry-After`), rate limiting (o login conta no limite; Admin e Tracker não têm limite), autorização por papel e health check.
 
 Os testes de integração precisam do Docker rodando (usam Testcontainers).
 
@@ -228,9 +228,13 @@ Resultados em um notebook (AMD Ryzen 7 5700U, 8 núcleos/16 threads, 14 GB), com
 
 | Cenário | Pico | Posições aceitas | Latência p95 | Erros | Gravadas no histórico |
 |---|---|---|---|---|---|
-| 1 posição por requisição | 12.000 req/s | 611.940 | 1,9 ms | 0% | 100% |
+| 1 posição por requisição | 12.000 req/s | ~610.000 | 1,9 ms (12 ms na pior de 4 rodadas) | 0% | 100% |
 | Lotes de 100 | 40.000 posições/s | 2.039.900 | 1,8 ms | 0% | 100% |
 | Lotes de 100, acima do limite | 70.000 posições/s | 2.734.500 (média de ~44.500/s) | 1,8 ms | 23% das requisições com 503 | 100% das aceitas |
+
+As rodadas foram repetidas depois das últimas mudanças. A variação do p95 entre rodadas idênticas vem da máquina compartilhada (os outros containers e o navegador rodando junto).
+
+Uma das rodadas encontrou um problema real: com o cache de veículos vazio, milhares de requisições simultâneas consultavam o mesmo veículo no banco ao mesmo tempo e esgotavam as conexões do PostgreSQL ("too many clients"). A correção tem duas partes: requisições simultâneas pelo mesmo veículo passaram a compartilhar uma única consulta, e o pool foi limitado a 50 conexões (`Maximum Pool Size=50`), para a requisição esperar uma conexão livre em vez de o banco recusar.
 
 O limite de escrita ficou em torno de **45 mil posições por segundo**. Para comparação, uma frota de 10 mil ônibus enviando uma posição a cada 15 s gera cerca de 670 posições por segundo. Acima do limite, a API recusa com `503` + `Retry-After` e nada que foi aceito se perde.
 
