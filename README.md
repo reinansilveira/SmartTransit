@@ -7,7 +7,7 @@
 
 API de rastreamento de ônibus em tempo real: recebe as posições de GPS da frota, mostra os veículos se movendo no mapa, encontra as paradas próximas e calcula a previsão de chegada (ETA) em cada parada. Linhas e paradas podem ser importadas de qualquer feed **GTFS**, o formato aberto que as agências de transporte publicam.
 
-![Mapa ao vivo com os ônibus do feed de exemplo de Aracaju e a previsão de chegada na parada selecionada](docs/mapa-ao-vivo.jpg)
+![Mapa ao vivo de Aracaju com as paradas reais do OpenStreetMap, as linhas de exemplo e a previsão de chegada na parada selecionada](docs/mapa-ao-vivo.jpg)
 
 ## Destaques
 
@@ -18,7 +18,7 @@ API de rastreamento de ônibus em tempo real: recebe as posições de GPS da fro
 | **Consultas geográficas** | "Quais paradas ficam a 500 m de mim?" | Coluna `geography` calculada no PostGIS + índice GiST + `ST_DWithin` |
 | **Última posição em cache** | Posição atual e "ônibus perto de mim" sem tocar no banco | Redis: hash + `GEOSEARCH`, atualizados por um script Lua atômico que descarta leituras fora de ordem |
 | **Previsão de chegada** | Minutos até o ônibus chegar e quantas paradas faltam | Projeção do veículo no itinerário + velocidade média da linha nos últimos 15 min |
-| **GTFS** | Importa paradas, linhas e itinerários de um `.zip` | Leitor CSV em streaming; reimportar atualiza pelo id do GTFS, sem duplicar |
+| **GTFS** | Importa o feed real de Belo Horizonte (9,9 mil paradas, 6,7 milhões de horários) em 18 s ([medido](#dados-reais)) | Leitor CSV em streaming, em duas passadas; reimportar atualiza pelo id do GTFS, sem duplicar |
 | **Segurança** | Papéis Admin, Tracker (equipamento) e Passageiro | JWT + refresh token com rotação e detecção de reuso; senhas com BCrypt; rate limiting |
 
 ## Arquitetura
@@ -34,8 +34,10 @@ src/
 tests/
   SmartTransit.UnitTests         Domínio e casos de uso com fakes
   SmartTransit.IntegrationTests  API real contra PostGIS e Redis em containers (Testcontainers)
+  fixtures/gtfs-minimo/          Feed GTFS pequeno e controlado, usado pelos testes
+samples/gtfs/aracaju/           Feed de demonstração: paradas reais de Aracaju (OpenStreetMap)
+tools/osm-gtfs/                 Script que gera o feed de Aracaju a partir do OpenStreetMap
 loadtest/                       Script k6
-samples/gtfs/aracaju-exemplo/   Feed GTFS de exemplo usado no seed e nos testes
 ```
 
 ### Caminho de uma posição de GPS
@@ -76,7 +78,7 @@ Pré-requisitos: Docker. Para rodar fora do container, também o [.NET 10 SDK](h
 docker compose --profile app up --build
 ```
 
-Abra http://localhost:8080 para ver o mapa. Na primeira execução a API aplica as migrations, importa o feed de exemplo, cria 3 ônibus por linha e liga o simulador, que move os ônibus pelo itinerário.
+Abra http://localhost:8080 para ver o mapa. Na primeira execução a API aplica as migrations, importa o feed de Aracaju, cria 3 ônibus por linha e liga o simulador, que move os ônibus pelo itinerário.
 
 ### API local, banco e Redis em containers
 
@@ -103,7 +105,7 @@ Usuário administrador de desenvolvimento: `admin@smarttransit.dev` / `Admin@123
 
 ### Importar o GTFS de uma cidade
 
-Várias cidades publicam o próprio feed. Com o `.zip` em mãos:
+Com o `.zip` do feed em mãos:
 
 ```bash
 TOKEN=$(curl -s -X POST localhost:5094/api/auth/login -H 'content-type: application/json' \
@@ -111,7 +113,39 @@ TOKEN=$(curl -s -X POST localhost:5094/api/auth/login -H 'content-type: applicat
 curl -X POST localhost:5094/api/gtfs/import -H "Authorization: Bearer $TOKEN" -F "feed=@gtfs.zip"
 ```
 
-Para cada linha, o importador usa a viagem de ida com mais paradas como itinerário. O feed incluído em `samples/` é **fictício**, montado com coordenadas aproximadas de Aracaju-SE só para demonstração.
+Para cada linha, o importador usa a viagem de ida com mais paradas como itinerário. O banco guarda um feed por vez: cidades diferentes podem repetir ids no GTFS, então cada cidade deve ir para um banco próprio.
+
+## Dados reais
+
+### Aracaju (demonstração)
+
+Aracaju não publica GTFS e o OpenStreetMap quase não tem as linhas urbanas da cidade. O feed em [`samples/gtfs/aracaju`](samples/gtfs/aracaju) combina:
+
+- **Paradas reais:** os 423 pontos de ônibus mapeados no OpenStreetMap, com a posição real. Quem não tem nome no OSM recebe o da rua e da esquina mais próxima (ex.: "Av. Paulo Barreto de Menezes / R. Ecologista Chico Mendes").
+- **Linhas fictícias:** 4 linhas que seguem avenidas reais (Beira Mar, Tancredo Neves, Hermes Fontes, corredor Norte) e só passam por paradas reais. O itinerário e os horários são inventados.
+
+O feed é gerado pelo script [`tools/osm-gtfs/gerar_feed_aracaju.py`](tools/osm-gtfs/gerar_feed_aracaju.py), que consulta a Overpass API do OSM.
+
+### Belo Horizonte (volume)
+
+Para provar o importador com um feed oficial e grande, foi usado o GTFS da PBH/BHTrans (`GTFSBHTRANS.zip`, 53,7 MB, publicado em [dados.pbh.gov.br](https://dados.pbh.gov.br/dataset/gtfs) sob CC-BY). O arquivo não está no repositório: baixe pelo portal e importe com o comando acima.
+
+| Conteúdo do feed | |
+|---|---|
+| Paradas | 9.925 |
+| Linhas | 326 |
+| Viagens | 113.692 |
+| Horários (`stop_times.txt`) | 6.691.004 linhas, 513 MB descompactado |
+
+| Importação (mesma máquina do teste de carga) | Tempo | Pico de memória do processo |
+|---|---|---|
+| Primeira versão: todos os horários em memória | 14 s | ~990 MB |
+| Versão atual: duas passadas no `stop_times.txt` | 18 s | ~365 MB |
+| Reimportação (atualiza tudo, não duplica) | 12 s | ~365 MB |
+
+Resultado: 9.877 paradas (as estações agrupadoras ficam de fora) e 326 linhas, sem nenhuma linha recusada. A busca de paradas a 500 m da Praça Sete responde em ~10 ms.
+
+A primeira versão guardava os 6,7 milhões de horários para depois escolher a viagem de cada linha. A atual lê o arquivo duas vezes: na primeira só conta quantas paradas cada viagem tem e escolhe a viagem representativa; na segunda guarda apenas as paradas dessas 326 viagens. Fica um pouco mais lenta, mas cabe numa hospedagem com 512 MB de RAM.
 
 ## Endpoints principais
 
@@ -136,7 +170,7 @@ Erros seguem o padrão Problem Details (RFC 9457): `400` validação, `401`/`403
 dotnet test
 ```
 
-- **70 testes unitários:** regras do domínio (itinerário, validação de GPS, cálculo de ETA, e-mail), rotação e reuso de refresh token, ingestão e backpressure, processamento em lote, previsão de chegada, leitor CSV e importação GTFS idempotente.
+- **71 testes unitários:** regras do domínio (itinerário, validação de GPS, cálculo de ETA, e-mail), rotação e reuso de refresh token, ingestão e backpressure, processamento em lote, previsão de chegada, leitor CSV, importação GTFS idempotente e consistência do feed de Aracaju.
 - **21 testes de integração:** a API inteira contra PostGIS e Redis reais, sem mocks: consulta espacial, posição chegando ao Redis e ao histórico, mensagem recebida por um cliente SignalR, ETA de ponta a ponta, importação de GTFS por upload, autorização por papel e health check.
 
 Os testes de integração precisam do Docker rodando (usam Testcontainers).
@@ -166,6 +200,13 @@ O limite de escrita ficou em torno de **45 mil posições por segundo**. Para co
 ## Próximos passos
 
 - Usar `shapes.txt` do GTFS para medir a distância pelo traçado real da rua.
+- Separar os dados por feed para ter várias cidades no mesmo banco.
 - Particionar `vehicle_positions` por dia (ou usar TimescaleDB) e expirar o histórico antigo.
 - Exportar as métricas de ingestão (`SmartTransit.Tracking`) via OpenTelemetry.
 - Trocar a fila em memória por um broker (RabbitMQ/Kafka) quando houver mais de uma instância recebendo posições, para não perder o que está na fila se uma instância cair.
+
+## Créditos dos dados
+
+- Paradas de Aracaju: © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright), licença [ODbL](https://opendatacommons.org/licenses/odbl/).
+- GTFS de Belo Horizonte: Prefeitura de Belo Horizonte / BHTrans, [dados.pbh.gov.br](https://dados.pbh.gov.br/dataset/gtfs), licença CC-BY.
+- Mapa base: © colaboradores do OpenStreetMap.

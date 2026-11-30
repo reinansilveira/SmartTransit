@@ -1,0 +1,2 @@
+agency_id,agency_name,agency_url,agency_timezone,agency_lang
+ST,SmartTransit (linhas de exemplo),https://github.com/reinansilveira/SmartTransit,America/Maceio,pt

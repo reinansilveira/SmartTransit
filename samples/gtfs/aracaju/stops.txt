@@ -1,0 +1,424 @@
+stop_id,stop_code,stop_name,stop_lat,stop_lon,location_type
+osm-1073083659,,Av. Senador Júlio Cesár Leite / R. Rosinha Matos,-10.9876880,-37.0704557,0
+osm-1073083666,,R. Professora Zely Guedes Ximenes / R. Agenor da Costa Vieira,-10.9906959,-37.0735771,0
+osm-1073083702,,Av. Senador Júlio Cesár Leite / Tv. Woney Matos,-10.9873697,-37.0703351,0
+osm-1073083787,,R. José Menezes Prudente / Av. Senador Júlio Cesár Leite,-10.9881733,-37.0727780,0
+osm-1073093113,,Av. Melício Machado / Rod. dos Náufragos,-10.9962053,-37.0659244,0
+osm-1073093118,,Av. Melício Machado / R. G,-10.9949187,-37.0642153,0
+osm-1073183958,,Av. José Tomaz Dávila Nabuco / R. Professora Ofenísia Freire,-10.9712028,-37.0620880,0
+osm-1073184022,,R. Maria de Lourdes Ramos Gonçalves / R. José Francisco Prejuízo,-10.9711239,-37.0649037,0
+osm-1073184028,,Av. Murilo Dantas / Av. Maria Pastora,-10.9700302,-37.0578386,0
+osm-1073184117,,Av. José Tomaz Dávila Nabuco / R. José Francisco Prejuízo,-10.9727140,-37.0633078,0
+osm-1073184152,,Av. Murilo Dantas,-10.9696347,-37.0595091,0
+osm-1073207350,,R. Embaixador Ernesto José Francisco / Av. Empresário José Carlos Silva,-10.9751871,-37.0749536,0
+osm-1073207383,,R. Tenente Waldir dos Santos / R. Waldomiro Faria Lima,-10.9734193,-37.0714127,0
+osm-1073207391,,R. Doutor Tarcísio Daniel dos Santos / R. Vereadora Flávia Diniz,-10.9732660,-37.0727248,0
+osm-1077620629,,Av. Jornalista Santos Santana,-10.9436724,-37.0535613,0
+osm-1077620641,,R. Alu Campos / Av. Paulo Barreto de Menezes,-10.9598694,-37.0549209,0
+osm-1078971026,,Av. Barão de Maruim / R. Zaqueu Brandão,-10.9185959,-37.0565579,0
+osm-1078971066,,Av. Barão de Maruim / Av. Pedro Calazans,-10.9184531,-37.0568571,0
+osm-1081107540,,Av. Augusto Franco / Tv. São Benedito,-10.9273178,-37.0727239,0
+osm-1108961862,,Shopping Jardins,-10.9411973,-37.0593631,0
+osm-1108961914,,Av. Ministro Geraldo Barreto Sobral / R. Maurílio Rodrigues de Figueiredo Neto,-10.9433459,-37.0613531,0
+osm-1108962058,,Shopping Jardins,-10.9419766,-37.0605648,0
+osm-1108984505,,Av. Barão de Maruim / Pç. Camerino,-10.9183627,-37.0488635,0
+osm-1108984507,,Av. Paulo Barreto de Menezes / R. José Ramos da Silva,-10.9318200,-37.0476649,0
+osm-1108984511,,Av. Augusto Maynard / R. Itabaiana,-10.9240835,-37.0509354,0
+osm-1108984537,,Av. Delmiro Golveia / R. RT Treze,-10.9440595,-37.0467114,0
+osm-1108984554,,Av. Ivo do Prado / R. Senador Rollemberg,-10.9196349,-37.0464308,0
+osm-1108984571,,Av. Paulo Barreto de Menezes / R. Flávio Menezes Prado,-10.9410798,-37.0510589,0
+osm-1108984583,,Av. Barão de Maruim / R. Vila Cristina,-10.9185013,-37.0485056,0
+osm-1132665348,,Av. Hermes Fontes / R. Ananias Azevedo,-10.9292858,-37.0603537,0
+osm-1166091336,,Av. Empresário José Carlos Silva / Av. Maria Pastora,-10.9791461,-37.0666912,0
+osm-1166091343,,Av. Empresário José Carlos Silva / Av. Antônio Alves,-10.9836611,-37.0535910,0
+osm-1166091363,,Av. Empresário José Carlos Silva / Av. Maria Pastora,-10.9796519,-37.0668036,0
+osm-1166091368,,R. Carlos Pereira de Melo / R. Rua Maria Barros,-10.9697586,-37.0726457,0
+osm-1221672430,,Av. Alcides Fontes / R. Adelaíde Souza Ferraz,-10.9060230,-37.0900147,0
+osm-1221672438,,R. Alagoas / R. Nossa Senhora de Fátima,-10.9045632,-37.0844264,0
+osm-1221672440,,Av. Chanceler Osvaldo Aranha / R. Sargento Osvaldo Conceição,-10.9083718,-37.0860502,0
+osm-1221672457,,Av. Alcides Fontes / R. Doutor José Campos de Souza,-10.9047108,-37.0893825,0
+osm-1360272584,,Av. José Tomaz Dávila Nabuco / R. Antônio Teixeira Gonçalves,-10.9705527,-37.0620003,0
+osm-1360272591,,Acesso Faculdade Pio Décimo / Av. Presidente Tancredo Neves,-10.9250746,-37.0806585,0
+osm-1360272594,,Av. Paulo Barreto de Menezes / R. Dermeval Carvalho Costa,-10.9539486,-37.0526501,0
+osm-1360272598,,Av. Presidente Tancredo Neves / R. Jurandi Gomes de Santana,-10.9276262,-37.0808192,0
+osm-1360272599,,Av. Presidente Tancredo Neves / R. Jurandi Gomes de Santana,-10.9279400,-37.0806347,0
+osm-1360272601,,Av. Presidente Tancredo Neves / R. Dermeval Carvalho Costa,-10.9543381,-37.0542434,0
+osm-1362007122,,R. Santíssima Trindade / Rod. Ecologista Chico Mendes,-11.0636299,-37.1385592,0
+osm-1362007200,,Rod. Ecologista Chico Mendes / R. Bom Jesus,-11.0648013,-37.1371470,0
+osm-1362007289,,Rod. Ecologista Chico Mendes / R. 13,-11.0649178,-37.1367618,0
+osm-1484235672,,Av. Presidente Tancredo Neves / Av. PresidenteTancredo Neves,-10.9200635,-37.0837464,0
+osm-1484235683,,Av. Presidente Tancredo Neves / Av. Professor José Bonifácio Fontes Melo,-10.9132156,-37.0894070,0
+osm-1484235716,,Av. Presidente Tancredo Neves / Av. Professor José Bonifácio Fontes Melo,-10.9127519,-37.0899436,0
+osm-1484235731,,Av. Presidente Tancredo Neves / R. José Olino de Lima Neto,-10.9226225,-37.0813814,0
+osm-1484247849,,Av. Paulo Barreto de Menezes,-10.9474477,-37.0512796,0
+osm-1484247852,,Av. Paulo Barreto de Menezes,-10.9453967,-37.0509300,0
+osm-1775594382,,R. Acre / R. José Jorge de Siqueira Filho,-10.9261210,-37.0772930,0
+osm-2112534297,,R. Ministro Nelson Hungria / R. Hélio Maranha,-10.9323270,-37.0670213,0
+osm-2112548024,,Av. Hermes Fontes / R. Deozano Vieira Freitas,-10.9362470,-37.0628381,0
+osm-2271534238,,Av. Desembargador José Antônio de Andrade Gois / Tv. José Rosendo dos Santos,-10.9670692,-37.0488717,0
+osm-2271534239,,Av. Desembargador José Antônio de Andrade Gois / R. Doutor Bezerra de Menezes,-10.9745190,-37.0505191,0
+osm-2271534240,,Av. Desembargador José Antônio de Andrade Gois / R. Partido II,-10.9710078,-37.0488749,0
+osm-2271534241,,Av. Desembargador José Antônio de Andrade Gois / R. Engenheiro Francisco Manuel da Costa,-10.9778288,-37.0512383,0
+osm-2271534242,,Av. Desembargador José Antônio de Andrade Gois / R. Doutor Milton Dortas Mendonça,-10.9837660,-37.0509306,0
+osm-2271534243,,Av. Desembargador José Antônio de Andrade Gois / R. Pastor Martin Luther King,-10.9808477,-37.0510542,0
+osm-2271711286,,R. Professor Aloísio Campos / R. Engenheiro Francisco Manoel da Costa,-10.9791220,-37.0471944,0
+osm-2271711301,,Av. Antônio Alves / R.  Sandoval Manuel dos Santos,-10.9855415,-37.0525346,0
+osm-2401036262,,Av. Presidente Tancredo Neves / Acesso Faculdade Pio Décimo,-10.9250633,-37.0803638,0
+osm-2596277486,,Av. Gonçalo Rollemberg Leite / Av. Francisco Moreira,-10.9278917,-37.0697854,0
+osm-2596277563,,Av. Gonçalo Rollemberg Leite / R. Benjamin Fontes,-10.9287744,-37.0666423,0
+osm-2596278032,,Av. Gonçalo Rollemberg Leite / Av. João Alves da Ailva,-10.9295921,-37.0636718,0
+osm-2596278937,,Av. Gonçalo Rollemberg Leite / R. Clara Almeida,-10.9284034,-37.0670707,0
+osm-2596278946,,Av. Gonçalo Rollemberg Leite / Av. Francisco Moreira,-10.9276706,-37.0697070,0
+osm-2642427796,,Av. Chanceler Osvaldo Aranha / Av. Tiradentes,-10.9085430,-37.0869470,0
+osm-2837084100,,Av. Chanceler Osvaldo Aranha / R. Barra dos Coqueiros,-10.9099030,-37.0763199,0
+osm-2837084101,,Av. Chanceler Osvaldo Aranha / R. Tomar do Geru,-10.9101499,-37.0754164,0
+osm-2837084106,,R. Paraíba / R. Desembargador Enock Santiago,-10.9104714,-37.0754698,0
+osm-2953638958,,Av. Rio Branco / Tv. Benjamim Constant,-10.9124637,-37.0479518,0
+osm-2958855152,,Av. Rio Branco,-10.9111552,-37.0478624,0
+osm-2958855153,,Av. Rio Branco,-10.9112509,-37.0478644,0
+osm-2958855154,,Av. Rio Branco,-10.9113896,-37.0478683,0
+osm-2958855156,,Av. Rio Branco,-10.9115068,-37.0478703,0
+osm-2958855158,,Av. Rio Branco / Tv. Benjamim Constant,-10.9121354,-37.0479640,0
+osm-2958855160,,Av. Rio Branco / Tv. Benjamim Constant,-10.9122500,-37.0479603,0
+osm-2958855161,,Av. Rio Branco / Tv. Benjamim Constant,-10.9123698,-37.0479542,0
+osm-2958855164,,Av. Rio Branco / Tv. Benjamim Constant,-10.9125864,-37.0479479,0
+osm-2958855213,,Av. Desembargador Maynard / R. Riachão,-10.9185120,-37.0591665,0
+osm-2958855223,,Av. Desembargador Maynard / R. Gararu,-10.9186822,-37.0613844,0
+osm-2958855233,,Av. Desembargador Maynard / R. Pastor Euclides Arlindo,-10.9187499,-37.0657683,0
+osm-2968329882,,R. Maximiano Geraldo de Almeida / R. Neópolis,-10.9096673,-37.0718889,0
+osm-2970918859,,Av. Maranhão / R. Salgado,-10.9049050,-37.0628963,0
+osm-3007865201,,Av. Chanceler Osvaldo Aranha / R. Barra dos Coqueiros,-10.9096744,-37.0764765,0
+osm-3007865210,,R. Laranjeiras / R. Basílio Rocha,-10.9114725,-37.0651500,0
+osm-3007868560,,R. Acre / R. Porto Alegre,-10.9146566,-37.0740682,0
+osm-3007868561,,R. Acre / Tv. Amapá,-10.9171975,-37.0744532,0
+osm-3011741088,,R. Doutor José da Silva Ribeiro Filho / R. Quintino Marques,-10.9182782,-37.0743217,0
+osm-3011741094,,R. Doutor José da Silva Ribeiro Filho / R. Quintino Marques,-10.9184377,-37.0740744,0
+osm-3023126539,,Av. Coelho e Campos / R. Carlos Burlamarqui,-10.9066145,-37.0594382,0
+osm-3023126542,,R. Mariano Salmeron / R. Sergipe,-10.9109156,-37.0718081,0
+osm-3023126559,,R. Bahia / R. Porto Alegre,-10.9152917,-37.0708041,0
+osm-3036596272,,Av. Barão de Maruim / R. Lagarto,-10.9184230,-37.0545315,0
+osm-3036596291,,Av. Paulo Barreto de Menezes / R. José Ramos da Silva,-10.9316308,-37.0478456,0
+osm-3036597141,,Av. Mário Jorge Menezes Vieira / Alameda Alberto Paiva,-10.9633331,-37.0409596,0
+osm-3036597162,,Av. Santos Dumont / R. Heriberto Resende Góis,-10.9778393,-37.0409281,0
+osm-3036597171,,Av. Santos Dumont / R. Doutor Yolando Vieira de Melo,-10.9805608,-37.0428572,0
+osm-3036597172,,Av. Empresário José Carlos Silva / Tv. Zacarias de Brito,-10.9824039,-37.0604471,0
+osm-3036597173,,Av. Empresário José Carlos Silva,-10.9826102,-37.0606422,0
+osm-3044063181,,R. Paraíba / Av. Rio Grande do Sul,-10.9112346,-37.0757527,0
+osm-3044063189,,Av. Augusto Franco / Av. Doutor Edelzio Vieira de Melo,-10.9228726,-37.0710704,0
+osm-3044063212,,Av. Presidente Tancredo Neves / R. Moizete Leite Mendonça,-10.9412625,-37.0791910,0
+osm-3067659035,,R. Santa Catarina / R. Amazonas,-10.9101770,-37.0679367,0
+osm-3067659036,,R. Mariano Salmeron / R. Amazonas,-10.9113971,-37.0681731,0
+osm-3067659037,,R. Laranjeiras / R. Basílio Rocha,-10.9115331,-37.0663365,0
+osm-3067659043,,Av. Gentil Tavares / R. Permínio de Souza,-10.9173491,-37.0643918,0
+osm-3067659058,,R. Acre / R. Campo do Brito,-10.9208996,-37.0749642,0
+osm-3067659072,,Av. Antônio Alves / Av. Empresário José Carlos Silva,-10.9829938,-37.0529447,0
+osm-3073488542,,R. Carlos Pereira de Melo / R. Presbítero Edson Freire Costa,-10.9675657,-37.0707458,0
+osm-3076116753,,Av. Simeão Sobral / R. Armindo Guaraná,-10.9031459,-37.0584182,0
+osm-3076116763,,Av. Engenheiro Gentil Tavares / Av. Simeão Sobral,-10.9033932,-37.0600951,0
+osm-3076116952,,R. São Cristóvão / R. Basílio Rocha,-10.9104321,-37.0653900,0
+osm-3098614151,,Av. Paulo Barreto de Menezes / Av. Presidente Tancredo Neves,-10.9560262,-37.0532074,0
+osm-3098614152,,Av. Paulo Barreto de Menezes / R. Juarez Carvalho,-10.9426070,-37.0508638,0
+osm-3098614153,,Av. Paulo Barreto de Menezes / R. Professor José Leonidas de Menezes,-10.9378803,-37.0504845,0
+osm-3098614154,,Av. Paulo Barreto de Menezes / Av. Francisco Porto,-10.9354939,-37.0501573,0
+osm-3098614802,,Av. Barão de Maruim / R. Santa Luzia,-10.9183999,-37.0513017,0
+osm-3098614812,,R. Doutor José da Silva Ribeiro Filho / Tv. Chile,-10.9186507,-37.0777898,0
+osm-3098614827,,Av. Ivo do Prado / R. Duque de Caxias,-10.9238523,-37.0440822,0
+osm-3098614832,,Av. Paulo Barreto de Menezes / R. Raimundo Fonseca,-10.9289835,-37.0441542,0
+osm-3098614859,,R. Doutor Álvaro da Silveira Brito / R. Durval Madureira Freire,-10.9401898,-37.0736684,0
+osm-3098614868,,Av. Delmiro Golveia / R. RT Treze,-10.9443151,-37.0469880,0
+osm-3098614885,,Av. Paulo Barreto de Menezes / R. Ecologista Chico Mendes,-10.9669125,-37.0532327,0
+osm-3098614886,,Av. Paulo Barreto de Menezes / R. Alferes José Pedro de Brito,-10.9691949,-37.0534965,0
+osm-3189509532,,Av. Presidente Tancredo Neves,-10.9372894,-37.0823875,0
+osm-3189509533,,Av. Presidente Tancredo Neves / R. Presidente Nelson Mandela,-10.9403052,-37.0798044,0
+osm-3213430596,,Av. Paulo Figueiredo Barreto / R. da Solidariedade,-10.8691521,-37.0789725,0
+osm-3213430607,,R. Wilson Garcia Ramos / Av. Paulo Figueiredo Barreto,-10.8693540,-37.0790112,0
+osm-3233017378,,Rod. dos Náufragos / R. Manoel Joventino Chagas,-11.0392138,-37.0983487,0
+osm-3238179806,,R. Distrito Federal / Tv. Amapá,-10.9171946,-37.0733178,0
+osm-3257481136,,Av. Padre Nestor Sampaio / Av. Augusto Franco,-10.9349531,-37.0749807,0
+osm-3257481137,,Av. Empresário José Carlos Silva / R. Fernando Xavier de Oliveira,-10.9532524,-37.0761181,0
+osm-3257481141,,Av. Empresário José Carlos Silva / R. José Araújo Neto,-10.9686375,-37.0811466,0
+osm-3257481148,,Av. José Tomaz Dávila Nabuco / R. Promotor José Medeiros,-10.9764524,-37.0668175,0
+osm-3276969930,,R. Acre / Tv. Campo do Brito,-10.9204671,-37.0750115,0
+osm-3276969933,,R. Acre / R. Alípio José dos Santos,-10.9230933,-37.0759791,0
+osm-3276969934,,R. Acre / R. Alzira Rezende,-10.9232665,-37.0759535,0
+osm-3276969935,,R. Acre / R. José Jorge de Siqueira Filho,-10.9264225,-37.0772652,0
+osm-3276969937,,R. Acre / R. Frei Luís Canelo de Noronha,-10.9280904,-37.0780339,0
+osm-3276969946,,R. Castro Alves / R. Carlos Marques,-10.9366643,-37.0720062,0
+osm-3276969947,,R. Doutor Álvaro da Silveira Brito / R. Durval Madureira Freire,-10.9399466,-37.0735480,0
+osm-3276969948,,Av. Luciano Monteiro Sobral / R. Luciano Monteiro Sobral,-10.9421443,-37.0737047,0
+osm-3276969949,,R. Luciano Monteiro Sobral / Av. Luciano Monteiro Sobral,-10.9421614,-37.0733910,0
+osm-3276971665,,Av. Empresário José Carlos Silva / R. I,-10.9610730,-37.0772293,0
+osm-3276971667,,Av. Josino José de Almeida / R. Presbítero Aloísio Santos,-10.9719230,-37.0687921,0
+osm-3276971668,,R. Doutor Tarcísio Daniel dos Santos / R. Antônio Ramos de Mendonça,-10.9734707,-37.0730636,0
+osm-3276971670,,Av. Empresário José Carlos Silva / R. A,-10.9736454,-37.0784184,0
+osm-3281347989,,R. Acre / Av. Hipolito da Costa,-10.9301853,-37.0790694,0
+osm-3281347997,,Av. Virgílio Figueiredo Tavares / R. Oliveira Barros,-10.9388330,-37.0734074,0
+osm-3281347998,,R. Humberto Porto Dorea / R. Manoel Nunes,-10.9437733,-37.0711550,0
+osm-3281347999,,Av. Adélia Franco / R. Manoel de Oliveira Martins,-10.9459406,-37.0714246,0
+osm-3281348000,,Av. Empresário José Carlos Silva / Tv. H,-10.9535362,-37.0762943,0
+osm-3281348007,,Av. Empresário José Carlos Silva / R. J,-10.9615261,-37.0773555,0
+osm-3281348013,,Av. Josino José de Almeida / R. Engenheiro Fook Mau,-10.9712379,-37.0678772,0
+osm-3281348026,,Av. Empresário José Carlos Silva / R. C,-10.9739026,-37.0784152,0
+osm-3281348027,,Av. Josino José de Almeida / R. Tenente Waldir dos Santos,-10.9745115,-37.0705766,0
+osm-3281348028,,Av. Empresário José Carlos Silva / R. Embaixador Ernesto José Francisco,-10.9752690,-37.0756477,0
+osm-3663906233,,Av. Visconde de Maracaju / R. Carlito Melo,-10.8931896,-37.0710687,0
+osm-3677775148,,Final de linha do Bugio,-10.8913342,-37.0974382,0
+osm-3677843885,,Av. Poço do Mero / R. Adalto Barbosa da Costa,-10.8892771,-37.0968103,0
+osm-3677843886,,Av. Poço do Mero / Tv. Maria Lúcia Góis,-10.8882954,-37.0953671,0
+osm-3677843887,,Av. Poço do Mero / Tv. G 3,-10.8895281,-37.0930836,0
+osm-3677843888,,Av. Poço do Mero / Tv. D1,-10.8893471,-37.0929320,0
+osm-3677843889,,Av. Poço do Mero / R. Vereador Pedro Alcantara Carvalho,-10.8919418,-37.0936324,0
+osm-3678186146,,Av. Delmiro Golveia / R. Nely Correia,-10.9484162,-37.0455863,0
+osm-3678186148,,Av. Delmiro Golveia,-10.9485437,-37.0452078,0
+osm-4068447079,,Av. Desembargador Maynard / R. Bitencourt Sampaio,-10.9186180,-37.0682217,0
+osm-4068455715,,Av. Desembargador Maynard / Av. Augusto Franco,-10.9187855,-37.0689829,0
+osm-4068455716,,R. Doutor José da Silva Ribeiro Filho / R. Sergipe,-10.9184898,-37.0723663,0
+osm-4068455717,,R. Doutor José da Silva Ribeiro Filho / R. Sergipe,-10.9183052,-37.0725951,0
+osm-4069425188,,Av. Presidente Tancredo Neves / R. Rio Grande do Sul,-10.9099778,-37.0905409,0
+osm-4356713054,,Av. Presidente Tancredo Neves / R. Moizete Leite Mendonça,-10.9414772,-37.0789218,0
+osm-4368547290,,R. Professor José Freitas de Andrade / Alameda Gilberto Vieira Leite,-10.9635221,-37.0425535,0
+osm-4428347891,,R. José Menezes Prudente / R. José Barreto Fontes,-10.9883875,-37.0726999,0
+osm-4428347990,,R. José Menezes Prudente / Av. Professora Virgínia Cardoso Souza,-10.9894152,-37.0764620,0
+osm-4428348089,,R. José Menezes Prudente / Av. Professora Virgínia Cardoso Souza,-10.9896578,-37.0765159,0
+osm-4515463992,,Av. Paulo Figueiredo Barreto / R. Antônio Carlos Viana,-10.8732932,-37.0775742,0
+osm-4515516191,,Av. Visconde de Maracaju / R. Garcia Moreno,-10.8970437,-37.0676189,0
+osm-4515516692,,Av. Paulo Figueiredo Barreto / R. Antônio Carlos Viana,-10.8731415,-37.0774971,0
+osm-4515523691,,Av. Visconde de Maracaju / R. Dezenove de Janeiro,-10.8987909,-37.0637376,0
+osm-4515525989,,R. Verde Violeta / Av. Paulo Figueiredo Barreto,-10.8772926,-37.0781614,0
+osm-4515526189,,Av. General Euclides Figueiredo / R. José Pereira Costa,-10.8798964,-37.0795957,0
+osm-4515526289,,Av. General Euclides Figueiredo / R. José Pereira Costa,-10.8794943,-37.0792065,0
+osm-4515526589,,Av. Visconde de Maracaju / R. G,-10.8869492,-37.0819737,0
+osm-4515526590,,Av. Paulo Figueiredo Barreto / Av.  Domingos André Bezerra Silva,-10.8756013,-37.0774262,0
+osm-4515526989,,Av. Visconde de Maracaju / R. G,-10.8868144,-37.0820009,0
+osm-4515527390,,Av. Visconde de Maracaju / Av. Saneamento,-10.8930213,-37.0730654,0
+osm-4515527689,,Av. Visconde de Maracaju / R. Carlito Melo,-10.8933547,-37.0710977,0
+osm-4515528889,,Av. Visconde de Maracaju / R. A,-10.8924582,-37.0733004,0
+osm-4515531189,,Av. Paulo Figueiredo Barreto / R. Nivaldo dos Reis da Silva,-10.8704816,-37.0783434,0
+osm-4521302792,,R. General Prado / R. São Jorge,-10.8911069,-37.0797829,0
+osm-4521382194,,R. São Francisco de Assis / R. Minervina Barros,-10.8924020,-37.0820424,0
+osm-4521382197,,Av. General Euclides Figueiredo / R. Jaime Paulo,-10.8951383,-37.0867153,0
+osm-4521382198,,Av. General Euclides Figueiredo,-10.9005691,-37.0890649,0
+osm-4521411790,,Av. Paulo Figueiredo Barreto / R. Nivaldo dos Reis da Silva,-10.8705779,-37.0783700,0
+osm-4521411793,,Av. General Euclides Figueiredo / R. das Orquídeas,-10.8831121,-37.0816243,0
+osm-4521411795,,R. General Prado / R. Santo Antônio,-10.8925673,-37.0806386,0
+osm-4521412491,,Av. General Euclides Figueiredo / R. Dom Pedro II,-10.8975098,-37.0882594,0
+osm-4521422692,,Av. General Euclides Figueiredo / R. D (Lot Dendê),-10.8832019,-37.0817846,0
+osm-4521422694,,Av. General Euclides Figueiredo / R. Jose Alves Santos,-10.8974397,-37.0880770,0
+osm-4521422890,,Av. General Euclides Figueiredo / Tv. das Rosas,-10.8850946,-37.0830847,0
+osm-4521422891,,Av. General Euclides Figueiredo / R. Marcelino,-10.8848440,-37.0827701,0
+osm-4521422892,,R. São Francisco de Assis / R. Jackson Figueiredo,-10.8898173,-37.0804945,0
+osm-4521422894,,Av. Serafim Bomfim / R. Idalina Bonfim,-10.8943633,-37.0840592,0
+osm-4534923196,,Av. João Ribeiro / R. do Carmo,-10.8988162,-37.0577954,0
+osm-4534955794,,Av. Visconde de Maracaju / R. João Andrade,-10.8989163,-37.0609409,0
+osm-4534968491,,Av. João Ribeiro / R. Sargento Duque,-10.9002000,-37.0565212,0
+osm-4534970196,,Av. Visconde de Maracaju / R. Cinco de Julho,-10.8984693,-37.0652202,0
+osm-4534970891,,Av. Visconde de Maracaju / R. Abdias Bezerra,-10.8964731,-37.0676150,0
+osm-4534972593,,Av. João Ribeiro / R. Muribeca,-10.8982234,-37.0579652,0
+osm-4535012190,,Av. Visconde de Maracaju / R. Nossa Senhora da Glória,-10.8945014,-37.0689834,0
+osm-4573796089,,Av. Camilo Calazans / R. Afonso Pena,-10.9121277,-37.0854502,0
+osm-4715849690,,Av. Paulo Figueiredo Barreto / R. da Democracia,-10.8672400,-37.0795990,0
+osm-5025378553,,Av. Paulo VI / R. dos Cravos,-10.9548136,-37.0690258,0
+osm-5499925425,,Av. Francisco José da Fonseca / R. Odílio Laureano Costa,-10.9693213,-37.0889617,0
+osm-5499925426,,Av. Francisco José da Fonseca / R. Professor José Augusto Seabra Santos,-10.9692224,-37.0891874,0
+osm-5499925427,,Av. Francisco José da Fonseca / R. Itamar Sulz Rocha,-10.9674812,-37.0873041,0
+osm-5499925428,,Av. Francisco José da Fonseca / R. Sindulfo Barreto,-10.9674911,-37.0876924,0
+osm-5499925430,,Av. Francisco José da Fonseca / R. José Araújo Neto,-10.9653827,-37.0854480,0
+osm-5680598369,,Av. Augusto Franco,-10.9389162,-37.0770232,0
+osm-5680620268,,Av. Augusto Franco / R. Moizete Leite Mendonça,-10.9395526,-37.0769919,0
+osm-5680620425,,Av. Augusto Franco / R. A,-10.9357319,-37.0755355,0
+osm-5744680345,,Av. São João Batista / Tv. Manoel Santos Silva,-10.9327540,-37.0796704,0
+osm-5745974400,,Av. Coelho e Campos / R. Sebastião Costa,-10.9056927,-37.0508481,0
+osm-5793167286,,Av. Desembargador Maynard / R. Bitencourt Sampaio,-10.9186616,-37.0687160,0
+osm-5793167287,,Av. Augusto Franco / R. Estância,-10.9160906,-37.0683181,0
+osm-5793167288,,Av. Augusto Franco / Pç. Iraci Silva,-10.9161758,-37.0686297,0
+osm-5922602025,,Av. General Euclides Figueiredo / R. Contorno 03,-10.8708146,-37.0538306,0
+osm-5922602026,,Av. General Euclides Figueiredo / R. Maria das Dores,-10.8750538,-37.0515357,0
+osm-6003707998,,Av. Paulo Barreto de Menezes / R. Alu Campos,-10.9600752,-37.0544848,0
+osm-6052658041,,Av. Augusto Franco,-10.9254759,-37.0725910,0
+osm-8534296960,,Av. General Euclides Figueiredo / R. H,-10.8805804,-37.0485659,0
+osm-8534296961,,Av. General Euclides Figueiredo / R. Isabel Coleta,-10.8770782,-37.0502803,0
+osm-8534296962,,Av. General Euclides Figueiredo / R. Isabel Coleta,-10.8771314,-37.0506557,0
+osm-8534296963,,Av. General Euclides Figueiredo / R. H,-10.8806020,-37.0488456,0
+osm-8534296964,,Av. General Euclides Figueiredo / R. José Antônio dos Santos,-10.8758004,-37.0514075,0
+osm-8534296965,,Av. General Euclides Figueiredo / R. Laysa Fortuna,-10.8716434,-37.0536911,0
+osm-8534296968,,R. Tancredo Campos / R. 1,-10.8853415,-37.0481760,0
+osm-8534296969,,Av. General Euclides Figueiredo / R. 4,-10.8836277,-37.0491283,0
+osm-8534296970,,R. Tancredo Campos / R. Severo José dos Santos,-10.8878915,-37.0487358,0
+osm-8534296971,,Av. General Euclides Figueiredo / R. Severo José dos Santos,-10.8867096,-37.0508097,0
+osm-8534296972,,Av. Tancredo Campos / R. Renato Ferreira,-10.8899405,-37.0497224,0
+osm-8534296973,,Av. Altamira / R. Marcelino Procópio da Silva,-10.8917193,-37.0518577,0
+osm-8534296974,,R. Fortaleza / Acesso Parque da Cidade,-10.8902441,-37.0536880,0
+osm-8534296975,,Av. Corinto Leite / R. Marcelino Procópio da Silva,-10.8911948,-37.0540200,0
+osm-8534296976,,Av. José Conrado de Araujo / R. Batistinha,-10.8942055,-37.0522542,0
+osm-8534296977,,Av. Altamira / R. Sabino Ribeiro,-10.8949160,-37.0514044,0
+osm-8534296978,,Av. João Rodrigues / R. Eduardo Cruz,-10.8968557,-37.0511219,0
+osm-8534296979,,Av. João Rodrigues / R. Belém,-10.8988925,-37.0508087,0
+osm-8534296980,,Avenida João Rodrigues,-10.9009603,-37.0504418,0
+osm-8534296981,,Av. José Conrado de Araujo / R. Armando Fontes,-10.9001924,-37.0526410,0
+osm-8534296982,,Av. José Conrado de Araujo / R. São Expedito,-10.8986516,-37.0525476,0
+osm-8534296984,,Av. General Euclides Figueiredo / R. Nossa Senhora Menina,-10.8708027,-37.0577518,0
+osm-9209922130,,Av. Rio Branco,-10.9110067,-37.0478643,0
+osm-9210032371,,R. Padre Nestor Sampaio / R. Acrísio Garcez,-10.9342998,-37.0781638,0
+osm-9212255682,,Pç. Oliveira Belo / Av. Dona Mariquinha Seixas Dórea,-10.9367239,-37.0612472,0
+osm-9212411948,,Av. Anísio Azevedo / R. Lagarto,-10.9274931,-37.0540623,0
+osm-9212445722,,Av. Ivo do Prado / R. Estância,-10.9163371,-37.0473604,0
+osm-9212460821,,Av. Ivo do Prado / R. Senador Rollemberg,-10.9202468,-37.0459271,0
+osm-9212478856,,Av. Ivo do Prado / R. Estância,-10.9157437,-37.0477329,0
+osm-9219224735,,R. Muribeca / R. Monsenhor Carlos Costa,-10.8985076,-37.0601770,0
+osm-9219711717,,Av. Marieta Leite / R. Elyzio Araújo,-10.9423079,-37.0660757,0
+osm-9219711718,,Av. Marieta Leite / R. Elyzio Araújo,-10.9422686,-37.0655358,0
+osm-9219711721,,Av. Marieta Leite / R. Doutor Roberto,-10.9424966,-37.0625046,0
+osm-9219711722,,Av. Marieta Leite / R. Doutor Roberto,-10.9425767,-37.0624327,0
+osm-9231348641,,R. Maria Helena Mandarino / Av. Escritor Graciliano Ramos,-10.9465929,-37.0911333,0
+osm-9235319858,,Av. General Euclides Figueiredo / R. B,-10.8823428,-37.0694075,0
+osm-9235319859,,Av. General Euclides Figueiredo / R. B,-10.8822913,-37.0689393,0
+osm-9242117817,,Av. Francisco José da Fonseca / R. Expedicionário José M. Barbosa,-10.9634615,-37.0841200,0
+osm-9242117819,,Av. Francisco José da Fonseca / R. Cabo Walter Dias Soares,-10.9622492,-37.0830347,0
+osm-9249238160,,Av. Marechal Cândido Mariano da Silva Rondon,-10.9226306,-37.0943874,0
+osm-9249238161,,Av. Marechal Cândido Mariano da Silva Rondon,-10.9222613,-37.0941048,0
+osm-9249499932,,R. Luiz Carlos Aguiar Machado / R. Hortência Carvalho Sobral,-10.9501307,-37.0887128,0
+osm-9251742924,,Av. Paulo VI / R. das Orquídeas,-10.9522722,-37.0676012,0
+osm-9254478985,,Rod. dos Náufragos / Av. Inácio Barbosa,-11.0701063,-37.1207949,0
+osm-9254478986,,Rod. dos Náufragos / Tv. Toca da Onça,-11.0701395,-37.1209940,0
+osm-9254513896,,Rod. dos Náufragos / R. Idalina Leite,-11.0680011,-37.1192617,0
+osm-9254718745,,Rod. dos Náufragos,-11.0510094,-37.1072077,0
+osm-9254718747,,Rod. dos Náufragos,-11.0412054,-37.0998090,0
+osm-9262046268,,R. Patrulheiro José Garcez de Andrade / R. Iolanda Assis dos Santos,-10.9429483,-37.0792949,0
+osm-9264091871,,Tv. Cristiano de Oliveira Santos / R. E,-10.9509704,-37.0915827,0
+osm-9264091872,,R. Antônio Fernando dos Reis Ribeiro / Tv. Cristiano de Oliveira Santos,-10.9511152,-37.0925069,0
+osm-9266885002,,R. Quatro / Av. Empresário José Carlos Silva,-10.9777482,-37.0690744,0
+osm-9268757031,,Av. José Vicente de Almeida / R. C,-11.0092369,-37.0891434,0
+osm-9269883000,,Av. Melício Machado / R. Deputado Clóvis Rollemberg,-10.9924238,-37.0627713,0
+osm-9269921426,,R. Adalberto Fonseca / R. Dois,-11.0079962,-37.0838817,0
+osm-9270113273,,Av. Rubens Sabino Ribeiro Chaves / R. C,-11.0026618,-37.0881156,0
+osm-9289065586,,Av. Frei Augusto de Santana / R. G,-10.8848390,-37.0761588,0
+osm-9291414959,,Rod. dos Náufragos,-11.0259740,-37.0758252,0
+osm-9291470362,,Rod. dos Náufragos,-11.0296921,-37.0783358,0
+osm-9291470363,,Rod. dos Náufragos,-11.0297316,-37.0782527,0
+osm-9395170055,,Av. Acrísio Cruz / R. José Ramos da Silva,-10.9295480,-37.0508779,0
+osm-9949868248,,Av. Alexandre Alcino / Av. Jornalista Juarez Conrado Dantas,-10.9864647,-37.0982810,0
+osm-9949868249,,Av. Jornalista Juarez Conrado Dantas / Av. Alexandre Alcino,-10.9859319,-37.0982032,0
+osm-9966708881,,Av. General Euclides Figueiredo,-10.8805407,-37.0628028,0
+osm-9966732856,,Av. General Euclides Figueiredo / R. C,-10.8753597,-37.0617123,0
+osm-9966795727,,Av. General Euclides Figueiredo / R. E,-10.8744666,-37.0609418,0
+osm-10010063263,,Av. Doutor Edelzio Vieira de Melo / R. Vicente Celestino,-10.9231740,-37.0691576,0
+osm-10010126235,,Av. Frei Augusto de Santana / R. I,-10.8824180,-37.0728265,0
+osm-10016135115,,RUA TRÊS (LOT PORTAL IND DE AJU) / R. Nova,-10.9006103,-37.1019274,0
+osm-10115402578,,Av. José Domingos Maia,-11.1013482,-37.1291219,0
+osm-10115438143,,Av. Inácio Barbosa,-11.0984631,-37.1253499,0
+osm-10115438165,,Av. Inácio Barbosa,-11.0850611,-37.1156290,0
+osm-10115438169,,Av. Inácio Barbosa,-11.0737850,-37.1077462,0
+osm-10142978132,,Av. Simeão Sobral / R. Engenheiro Pirro,-10.9031820,-37.0557204,0
+osm-10142978139,,Av. Simeão Sobral / Tv. Carlos Silveira,-10.9032399,-37.0531428,0
+osm-10157325476,,R. Santa Terezinha / R. Marquês de Sobral,-10.8904790,-37.0663481,0
+osm-10159414193,,R. Divina Pastora / R. Riachão,-10.9096001,-37.0613172,0
+osm-10197346700,,Av. Virgílio Figueiredo Tavares / R. Luciano Monteiro Sobral,-10.9401191,-37.0757937,0
+osm-10204138075,,Av. B / R. Quarenta e Cinco,-10.9759703,-37.1002707,0
+osm-10210316607,,Av. Presidente Tancredo Neves / R. Reginaldo Passos Pina,-10.9497014,-37.0701741,0
+osm-10230773765,,Av. Artur Fortes / R. Laudelino Freire,-10.8937611,-37.0665981,0
+osm-10244245082,,Av. Hermes Fontes / R. Dom Bosco,-10.9263943,-37.0582419,0
+osm-10245043384,,Av. Paulo Barreto de Menezes / R. Capitão Benedito Teófilo Otoni,-10.9334820,-37.0496072,0
+osm-10246624576,,Av. Pedro Calazans / R. Permínio de Souza,-10.9170435,-37.0574815,0
+osm-10255573848,,Av. Josino José de Almeida / R. Maria de Lourdes Ramos Gonçalves,-10.9690948,-37.0661433,0
+osm-10267057312,,Av. São Paulo / Av. Maranhão,-10.9030034,-37.0879270,0
+osm-10267080305,,Av. Visconde de Maracaju / R. José Rivaldo dos Santos,-10.8872691,-37.0812909,0
+osm-10272000723,,R. José Alves Pereira / R. Aquilino Massena,-10.9753683,-37.0644838,0
+osm-10282368542,,R. Lagarto / R. Divina Pastora,-10.9085809,-37.0536097,0
+osm-10282368625,,Av. João Ribeiro / Tv. Arnaldo Dantas,-10.9044517,-37.0537796,0
+osm-10282635312,,Av. Coelho e Campos / R. Simão Dias,-10.9062944,-37.0550206,0
+osm-10291191472,,Av. Professor Acrísio Cruz / R. Joventina Alves,-10.9331334,-37.0538374,0
+osm-10291191477,,Av. Francisco Porto / R. Fenelon Santos,-10.9333098,-37.0552037,0
+osm-10293591850,,Av. Visconde de Maracaju / R. Diego Bispo dos Santos,-10.8909816,-37.0753305,0
+osm-10294800906,,Av. Presidente Tancredo Neves / R. Monsenhor Olívio Teixeira,-10.9530848,-37.0561923,0
+osm-10294812622,,Av. Presidente Tancredo Neves / R. Engenheiro Marcondes Ferraz,-10.9543338,-37.0546642,0
+osm-10299304648,,Av. Mário Jorge Menezes Vieira / R. Josias Veira Dantas,-10.9595573,-37.0426178,0
+osm-10299304927,,R. Niceu Dantas / Av. Lions Club,-10.9922579,-37.0521223,0
+osm-10301102645,,Av. Ministro Geraldo Barreto Sobral / Pç. Professor Alberto Carvalho,-10.9469514,-37.0632941,0
+osm-10305064989,,Av. Presidente Tancredo Neves / R. Luciano Nascimento,-10.9312495,-37.0819467,0
+osm-10536707779,,Av. Maranhão / Av. São Paulo,-10.9032231,-37.0826065,0
+osm-10540000365,,Av. Pedro Paes Azevedo / R. Romeu Santos,-10.9308300,-37.0578320,0
+osm-10540000404,,Av. Pedro Paes Azevedo / R. José Faro Rollemberg,-10.9286135,-37.0563380,0
+osm-10541833771,,Av. Padre Nestor Sampaio / R. Doutor Manoel Cândido Pereira,-10.9368190,-37.0687975,0
+osm-10594451833,,Av. Barão de Maruim / R. Arauá,-10.9185351,-37.0523871,0
+osm-10599367131,,Av. General Euclides Figueiredo / Tv. Coqueiral,-10.8723582,-37.0593909,0
+osm-10599367274,,Av. General Euclides Figueiredo / R. Maria do Coqueiral,-10.8737081,-37.0605400,0
+osm-10601224265,,Av. Visconde de Maracaju / R. Tenente Cleto Campelo,-10.8999191,-37.0600028,0
+osm-10651799300,,Av. Carlos Marques / R. Filomena Rosa de Andrade Silva,-10.8791261,-37.0888603,0
+osm-10655599001,,Av. Augusto Franco / R. Ribeiropólis,-10.9195298,-37.0698790,0
+osm-10655624029,,Av. Augusto Franco / R. Vicente Celestino,-10.9221779,-37.0705792,0
+osm-10655624063,,Av. Augusto Franco / R. Quintino Marques,-10.9194821,-37.0695731,0
+osm-10655624141,,Av. Augusto Franco / Av. Rio Grande do Sul,-10.9129173,-37.0672834,0
+osm-10662333629,,Av. Professor Enoque Souza,-10.9853093,-37.0936087,0
+osm-10775705710,,Av. Deputado Pedro Valadares / R. Manoel Espírito Santo,-10.9378514,-37.0550294,0
+osm-10775880817,,Av. Professor Acrísio Cruz / R. Doutor Silvio Cezar Leite,-10.9320165,-37.0530843,0
+osm-10776677981,,R. Frei Luís Canelo de Noronha / R. José Santos da Cruz,-10.9277593,-37.0772616,0
+osm-10798176345,,Av. Carlos Marques / R. Maria Salomé Nunes Vasconcelos,-10.8787508,-37.0888991,0
+osm-10798202736,,Av. Carlos Marques / R. Manoel Ferreira da Silva,-10.8798151,-37.0875556,0
+osm-10798202737,,Av. Carlos Marques / Av. Perimetral Oeste,-10.8817874,-37.0863101,0
+osm-10798202741,,R. Benjamin Constant / R. B,-10.8839771,-37.0841120,0
+osm-10798202743,,R. Benjamin Constant / R. B,-10.8838991,-37.0840201,0
+osm-10839810969,,R. Arauá / R. Propriá,-10.9129971,-37.0527698,0
+osm-10847445159,,Av. Maranhão / R. Bahia,-10.9042439,-37.0690093,0
+osm-10847502207,,Av. Maranhão / R. Tenente Janser Melo,-10.9045364,-37.0671327,0
+osm-10847502208,,Av. Maranhão / R. Piauí,-10.9044335,-37.0660836,0
+osm-10847825387,,R. Geny da Silva Dias / R. Denisia Cristina Bastos,-10.8922141,-37.1003886,0
+osm-10847884620,,Av. Centenário / R. Terezinha Macedo,-10.8941236,-37.0965262,0
+osm-10853144799,,R. Roberto Morais / RUA X (LOT VITÓRIA RÉGIA),-10.8987539,-37.0787861,0
+osm-10866140076,,Av. Caçula Barreto / R. Fernando Gomes Ferreira,-10.9689863,-37.0699327,0
+osm-10874923224,,R. Manoel Carlos de Jesus / R. Tânia da Mota Paixão,-10.9010953,-37.0989330,0
+osm-10874923225,,RUA BRUNA ONOFRE DOS SANTOS (1)(CJ Mª DO CARMO II) / RUA JACIRA MARIA DA CONCEIÇÃO ALVES (8)(CJ Mª DO CARMO II),-10.8995464,-37.1013394,0
+osm-10874923250,,R. Tânia da Mota Paixão / R. José Rivaldo de Souza Goís,-10.9001218,-37.0983045,0
+osm-10891443775,,Av. Professora Judite Rocha de Oliveira / R. José Augusto Costa,-10.9660791,-37.0658436,0
+osm-10893599261,,R. Nossa Senhora da Glória / R. Santa Terezinha,-10.8901050,-37.0667920,0
+osm-10894204398,,Av. Empresário José Carlos Silva / Av. Prefeito Heráclito Gonçalo Rollemberg,-10.9640630,-37.0783052,0
+osm-10894209812,,Av. Empresário José Carlos Silva / Tv. Q,-10.9637469,-37.0780259,0
+osm-10897754961,,Av. Empresário José Carlos Silva / R. José Araújo Neto,-10.9680818,-37.0808706,0
+osm-10916988678,,Rod. Ecologista Chico Mendes / R. Mãe Alcena,-11.0693916,-37.1328873,0
+osm-10958218437,,R. São Jorge / Av. General Euclides Figueiredo,-10.8703677,-37.0557473,0
+osm-10958576835,,R. Carlos Alberto Villa Chan / R. Helio Santana,-10.8848804,-37.0737616,0
+osm-10960367302,,Av. Augusto Maynard / R. Monsenhor Silveira,-10.9243127,-37.0473869,0
+osm-10960367303,,Av. Augusto Maynard / R. Monsenhor Silveira,-10.9245131,-37.0474028,0
+osm-10963865679,,Av. Jornalista Juarez Conrado Dantas / R. Monte Carlo,-10.9759208,-37.0950696,0
+osm-10963902919,,Av. Jornalista Juarez Conrado / R. Quarenta e Cinco,-10.9732284,-37.0943624,0
+osm-10963961850,,Av. Jornalista Juarez Conrado / Av. Jornalista Juarez Conrado Dantas,-10.9750391,-37.0949884,0
+osm-10985262576,,Av. Ivo do Prado / R. Duque de Caxias,-10.9234756,-37.0448291,0
+osm-11253704907,,Av. Hermes Fontes / R. Tenente Wendel Quaranta,-10.9211713,-37.0573755,0
+osm-11253704908,,Av. Hermes Fontes / R. Frei Paulo,-10.9216871,-37.0573054,0
+osm-11253704909,,Av. Hermes Fontes / R. Euclídes Paes Mendonça,-10.9269051,-37.0585978,0
+osm-11253704910,,Av. Hermes Fontes / R. Pedro Paes Mendonça,-10.9296490,-37.0605941,0
+osm-11253704911,,Av. Hermes Fontes / R. Leopoldo Mesquita,-10.9337775,-37.0620497,0
+osm-11253704912,,Av. Hermes Fontes / R. Ministro Nelson Hungria,-10.9340988,-37.0623114,0
+osm-11253704913,,Av. Hermes Fontes / R. Humberto Pinto,-10.9366160,-37.0629357,0
+osm-11253704918,,Av. Adélia Franco / Av. Marieta Leite,-10.9418022,-37.0665987,0
+osm-11253704919,,Av. Adélia Franco / Av. Marieta Leite,-10.9424720,-37.0672656,0
+osm-11253704920,,Av. Adélia Franco / R. Manoel de Oliveira Martins,-10.9457376,-37.0710608,0
+osm-11253704934,,Av. Empresário José Carlos Silva / R. J,-10.9559480,-37.0766649,0
+osm-11253704935,,Av. Empresário José Carlos Silva / R. J,-10.9565713,-37.0766573,0
+osm-11255303834,,Av. Otoniel Dórea,-10.9065390,-37.0480098,0
+osm-11255303835,,Av. Otoniel Dórea,-10.9069392,-37.0483001,0
+osm-11255316091,,Av. Antônio Alves / R.  Sandoval Manuel dos Santos,-10.9856758,-37.0527599,0
+osm-11255316092,,Av. Antônio Alves / Av. Empresário José Carlos Silva,-10.9827241,-37.0531917,0
+osm-11255316093,,Av. Antônio Alves / R. Firmino Fontes,-10.9818209,-37.0531166,0
+osm-11255316094,,Av. Antônio Alves / Av. Paulo Barreto de Menezes,-10.9790825,-37.0533500,0
+osm-11255316095,,Av. Paulo Barreto de Menezes,-10.9780767,-37.0536745,0
+osm-11255316096,,Av. Paulo Barreto de Menezes / R. Eugídia Rodrigues Santos,-10.9758622,-37.0535780,0
+osm-11255316101,,Av. Paulo Barreto de Menezes / R. Rosalina,-10.9725155,-37.0536558,0
+osm-11255316102,,Av. Paulo Barreto de Menezes / R. Alferes José Pedro de Brito,-10.9694873,-37.0537711,0
+osm-11255316103,,Av. Paulo Barreto de Menezes / R. Ecologista Chico Mendes,-10.9668672,-37.0534653,0
+osm-11255316106,,Av. Paulo Barreto de Menezes,-10.9514987,-37.0520031,0
+osm-11255316107,,Av. Paulo Barreto de Menezes,-10.9506168,-37.0515690,0
+osm-11255316109,,Av. Paulo Barreto de Menezes / R. Francisco Duarte,-10.9369952,-37.0506245,0
+osm-11255316110,,Av. Paulo Barreto de Menezes / R. Alvaro Silva,-10.9297294,-37.0454543,0
+osm-11255316111,,Av. Ivo do Prado / R. Tenente Martinho Garcez,-10.9175036,-37.0472232,0
+osm-11303567834,,Av. General Euclides Figueiredo / R. X,-10.8776436,-37.0759923,0
+osm-11306123221,,R. A / R. C,-10.8879759,-37.0726990,0
+osm-11306184047,,Av. Murilo Dantas,-10.9698637,-37.0594413,0
+osm-11308557811,,Av. Matadouro / R. Santa Clara,-10.9005237,-37.0949457,0
+osm-11308558196,,Av. Santa Gleide / R. Tânia da Mota Paixão,-10.8991909,-37.0981464,0
+osm-11308558197,,Av. Santa Gleide / Av. Matadouro,-10.8988815,-37.0983382,0
+osm-11308568614,,Av. Matadouro / Av. Santa Gleide,-10.9006240,-37.0950440,0
+osm-11361084255,,R. Professora Zely Guedes Ximenes / Tv. C,-10.9927423,-37.0749763,0
+osm-11361084256,,R. Professora Zely Guedes Ximenes / R. Cinegrafista Pinheiro,-10.9923236,-37.0742199,0
+osm-12417640309,,Av. Alexandre Alcínio / Av. São Vicente,-11.0028956,-37.1104696,0
+osm-12417751619,,Av. Alexandre Alcínio / Av. São Vicente,-11.0029675,-37.1105477,0
+osm-12500568940,,Av. Augusto Franco / Tv. São Benedito,-10.9281309,-37.0730034,0

@@ -39,7 +39,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__Postgres: Host=postgres;Database=smarttransit;Username=smarttransit;Password=smarttransit
       ConnectionStrings__Redis: redis:6379
-      Seed__GtfsDirectory: /app/samples/gtfs/aracaju-exemplo
+      Seed__GtfsDirectory: /app/samples/gtfs/aracaju
     ports:
       - "8080:8080"
 

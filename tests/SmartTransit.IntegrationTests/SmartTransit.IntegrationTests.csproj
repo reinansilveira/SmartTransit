@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="..\..\samples\gtfs\aracaju-exemplo\*.txt" LinkBase="samples\aracaju-exemplo" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\fixtures\gtfs-minimo\*.txt" LinkBase="fixtures\gtfs-minimo" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

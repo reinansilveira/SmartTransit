@@ -1,0 +1,5 @@
+route_id,agency_id,route_short_name,route_long_name,route_type,route_color,route_text_color
+101,ST,101,Centro / Zona Sul via Beira Mar,3,1E88E5,FFFFFF
+102,ST,102,Corredor Norte,3,E53935,FFFFFF
+103,ST,103,Centro / Tancredo Neves,3,43A047,FFFFFF
+104,ST,104,Hermes Fontes / Jardins,3,FB8C00,FFFFFF

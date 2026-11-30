@@ -17,7 +17,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
     private readonly RedisContainer _redis = new RedisBuilder("redis:7-alpine").Build();
 
-    public static string SampleFeed => Path.Combine(AppContext.BaseDirectory, "samples", "aracaju-exemplo");
+    public static string SampleFeed => Path.Combine(AppContext.BaseDirectory, "fixtures", "gtfs-minimo");
 
     public async Task InitializeAsync()
     {
