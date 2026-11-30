@@ -56,7 +56,7 @@ public sealed class ArrivalService(
             }
         }
 
-        var selected = candidates.OrderBy(c => c.Eta.TravelTime).Take(Math.Clamp(limit, 1, 50)).ToList();
+        var selected = candidates.OrderBy(c => c.Position.RecordedAt + c.Eta.TravelTime).Take(Math.Clamp(limit, 1, 50)).ToList();
         var prefixes = (await vehicles.GetByIdsAsync(selected.Select(c => c.Position.VehicleId).ToList(), ct))
             .ToDictionary(v => v.Id, v => v.Prefix);
 
