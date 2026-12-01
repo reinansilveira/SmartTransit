@@ -9,3 +9,4 @@ TestResults/
 coverage/
 loadtest/results/
 .env
+media-out/
