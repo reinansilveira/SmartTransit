@@ -19,6 +19,7 @@ public static class DependencyInjection
         var postgres = configuration.GetConnectionString("Postgres");
         if (string.IsNullOrWhiteSpace(postgres))
             throw new InvalidOperationException("ConnectionStrings:Postgres não configurada.");
+        postgres = PostgresConnectionString.Normalize(postgres);
 
         services.AddDbContext<SmartTransitDbContext>(options => options
             .UseNpgsql(postgres, npgsql => npgsql.UseNetTopologySuite())

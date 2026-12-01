@@ -14,6 +14,7 @@ using SmartTransit.Application;
 using SmartTransit.Application.Abstractions;
 using SmartTransit.Domain.Users;
 using SmartTransit.Infrastructure;
+using SmartTransit.Infrastructure.Persistence;
 using SmartTransit.Infrastructure.Security;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -79,7 +80,7 @@ if (configuration.GetValue<bool>($"{SimulatorOptions.Section}:Enabled"))
     builder.Services.AddHostedService<FleetSimulator>();
 
 var health = builder.Services.AddHealthChecks()
-    .AddNpgSql(configuration.GetConnectionString("Postgres")!, name: "postgres", tags: ["ready"]);
+    .AddNpgSql(PostgresConnectionString.Normalize(configuration.GetConnectionString("Postgres")!), name: "postgres", tags: ["ready"]);
 if (!string.IsNullOrWhiteSpace(redis))
     health.AddRedis(redis, name: "redis", tags: ["ready"]);
 

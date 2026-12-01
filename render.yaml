@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: smarttransit
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: master
+    autoDeploy: true
+    dockerfilePath: ./src/SmartTransit.Api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/ready
+    envVars:
+      - key: ConnectionStrings__Postgres
+        sync: false
+      - key: Jwt__SigningKey
+        generateValue: true
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_FORWARDEDHEADERS_ENABLED
+        value: "true"
+      - key: Seed__ApplyMigrations
+        value: "true"
+      - key: Seed__GtfsDirectory
+        value: /app/samples/gtfs/aracaju
+      - key: Seed__VehiclesPerLine
+        value: "3"
+      - key: Simulator__Enabled
+        value: "true"
+      - key: Tracking__HistoryRetention
+        value: "1.00:00:00"
