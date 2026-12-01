@@ -9,6 +9,8 @@ API de rastreamento de ônibus em tempo real: recebe as posições de GPS da fro
 
 No modo [Belo Horizonte ao vivo](#belo-horizonte-ao-vivo-gtfs-realtime), a API acompanha os **~1.700 ônibus reais da cidade** a partir do feed GTFS-Realtime oficial da prefeitura.
 
+**Demo online:** [smarttransit-t4pc.onrender.com](https://smarttransit-t4pc.onrender.com) (mapa ao vivo de Aracaju) · [documentação da API](https://smarttransit-t4pc.onrender.com/docs). Roda no plano gratuito do Render com banco no Neon: depois de 15 minutos sem acesso a API dorme, e o primeiro acesso leva cerca de 1 minuto para acordar.
+
 ![Mapa ao vivo de Aracaju com as paradas reais do OpenStreetMap, as linhas de exemplo e a previsão de chegada na parada selecionada](docs/mapa-ao-vivo.jpg)
 
 ## Destaques
@@ -74,6 +76,10 @@ Limitação conhecida: o trajeto entre paradas é aproximado por uma reta. Usar 
 ## Como rodar
 
 Pré-requisitos: Docker. Para rodar fora do container, também o [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
+### Deploy
+
+O [`render.yaml`](render.yaml) descreve o serviço no Render (Docker, plano gratuito). O banco é um PostgreSQL com PostGIS no Neon; a conexão entra pela variável `ConnectionStrings__Postgres` (o formato `postgresql://...` do Neon é aceito) e a chave JWT é gerada pelo próprio Render. Em produção não existe usuário administrador: a demo é só de leitura, com o simulador movendo os ônibus.
 
 ### Tudo em containers
 
